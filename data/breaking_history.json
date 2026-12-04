@@ -790,5 +790,13 @@
   "track": "finance",
   "urgency": 5,
   "dispatched": true
+ },
+ "openai-비트코인-증시급락": {
+  "date": "2026-12-04",
+  "at": "2026-12-04T22:42:27.270937+09:00",
+  "issue": "오픈AI 실적 우려 및 AI 보안 공포감에 따른 아시아 증시 및 비트코인 급락",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
