@@ -421,3 +421,4 @@
 {"ts": "2026-10-24T23:16:10+09:00", "channel": "naver_benefit_genie", "id": "224452600577", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 3197, "cliche": 1, "img": 2, "table": 2, "mode": "live"}}
 {"ts": "2026-10-25T13:44:10+09:00", "channel": "naver_benefit_genie", "id": "224453033615", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 3673, "cliche": 2, "img": 2, "table": 2, "mode": "live"}}
 {"ts": "2026-10-25T15:00:43+09:00", "channel": "naver_benefit_genie", "id": "224453092372", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 934, "cliche": 0, "img": 1, "table": 0, "mode": "live"}}
+{"ts": "2026-12-04T19:49:12+09:00", "channel": "naver_benefit_genie", "id": "224504354020", "verdict": "FAIL", "healed": false, "issues": ["FAIL:위키링크 [[ 누출"], "metrics": {"chars": 3043, "cliche": 0, "mode": "source"}}
