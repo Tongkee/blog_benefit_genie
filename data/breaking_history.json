@@ -798,5 +798,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "비트코인-5만달러-투매": {
+  "date": "2026-12-05",
+  "at": "2026-12-05T07:02:56.365148+09:00",
+  "issue": "비트코인 투매 지속 및 5만달러선 위태",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
