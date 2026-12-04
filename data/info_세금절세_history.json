@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-12-05",
+    "timestamp": "2026-12-05T04:00:33.423637+09:00",
+    "run_slot": "19",
+    "keyword": "현금영수증 의무발행 업종",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 현금영수증 의무발행, 20만원 경비 한도 꼼꼼히 챙기세요!",
+    "tags": [
+      "현금영수증",
+      "의무발행업종",
+      "세금신고",
+      "절세",
+      "종합소득세",
+      "경비처리",
+      "연말정산",
+      "종소세"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224504681481",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "현금영수증 의무발행 업종에서 현금영수증을 발급하지 않으면 거래 대금의 50%에 해당하는 가산세가 부과되고, 경조사비는 건당 20만원까지 경비로 인정받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "50%",
+        "source": null
+      },
+      {
+        "value": "20만원",
+        "source": null
+      },
+      {
+        "value": "3,600만원",
+        "source": null
+      },
+      {
+        "value": "100만원",
+        "source": null
+      },
+      {
+        "value": "50만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-10-24",
     "timestamp": "2026-10-24T17:57:14.999192+09:00",
     "run_slot": "13",
