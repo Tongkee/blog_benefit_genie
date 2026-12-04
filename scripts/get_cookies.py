@@ -19,16 +19,28 @@ from playwright.async_api import async_playwright
 COOKIE_PATH = os.path.join(DATA_DIR, "naver_cookies.json")
 
 
-async def _wait_for_auth_cookie(ctx, timeout_sec: int = 300) -> bool:
-    """NID_AUT 쿠키가 생길 때까지 폴링 (로그인 완료 신호)"""
+async def _wait_for_auth_cookie(page, ctx, timeout_sec: int = 300) -> bool:
+    """NID_AUT 쿠키가 생기고 nid.naver.com(기기등록/2FA 등)을 벗어날 때까지 대기"""
+    seen_aut = False
     for elapsed in range(timeout_sec):
         cookies = await ctx.cookies()
         names = {c["name"] for c in cookies}
-        if "NID_AUT" in names:
-            return True
+        url = page.url or ""
+        on_nid = "nid.naver.com" in url
+
+        if "NID_AUT" in names and "NID_SES" in names:
+            if not on_nid:
+                return True
+            if not seen_aut:
+                seen_aut = True
+                print("    [안내] 로그인 확인됨 — 브라우저의 '기기 등록 / 추가 인증' 화면을 완료해 주세요...", flush=True)
+
         if elapsed > 0 and elapsed % 10 == 0:
             remaining = timeout_sec - elapsed
-            print(f"    ...로그인 대기 중 ({remaining}초 남음) - 브라우저 창에서 로그인을 완료해 주세요.", flush=True)
+            if seen_aut and on_nid:
+                print(f"    ...기기 등록/확인 화면 완료 대기 중 ({remaining}초 남음)", flush=True)
+            else:
+                print(f"    ...로그인 대기 중 ({remaining}초 남음) - 브라우저 창에서 로그인을 완료해 주세요.", flush=True)
         await asyncio.sleep(1)
     return False
 
@@ -104,7 +116,7 @@ async def main():
         print("[2] 로그인 완료 대기 중... (최대 300초)")
         print("    ★ 브라우저 창에서 아이디와 비밀번호를 입력하고 로그인을 완료해 주세요.\n", flush=True)
 
-        success = await _wait_for_auth_cookie(ctx, timeout_sec=300)
+        success = await _wait_for_auth_cookie(page, ctx, timeout_sec=300)
 
         if not success:
             print("\n[❌ 시간 초과] 5분 내에 로그인이 완료되지 않아 종료되었습니다.")
@@ -112,49 +124,53 @@ async def main():
             await browser.close()
             sys.exit(1)
 
-        print("\n🎉 [3] 네이버 로그인 성공 확인! (NID_AUT 쿠키 감지됨)")
+        await asyncio.sleep(2)
+        print("\n🎉 [3] 네이버 로그인 성공 확인! (NID_AUT + NID_SES 감지됨)")
         print("👉 [4] 블로그 글쓰기 에디터 세션을 동기화하는 중입니다. 잠시만 기다려주세요...", flush=True)
+        editor_ok = False
         try:
-            await page.goto("https://section.blog.naver.com/BlogHome.naver")
-            await page.wait_for_timeout(2500)
-            write_btn = page.locator("a:has-text('글쓰기'), [href*='GoBlogWrite']").first
-            if await write_btn.count():
-                async with ctx.expect_page(timeout=10000) as new_page_info:
-                    await write_btn.click()
-                new_pg = await new_page_info.value
-                await new_pg.wait_for_load_state("domcontentloaded")
-                print(f"    에디터 창 진입: {new_pg.url}", flush=True)
-                for _ in range(30):
-                    if "PostWrite" in new_pg.url or "postwrite" in new_pg.url:
-                        print("    [✅ OK] 블로그 에디터 진입 및 세션 획득 완료!", flush=True)
-                        break
-                    if "nidlogin" in new_pg.url or "login" in new_pg.url.lower():
-                        print("    ★ 에디터 창에 로그인/확인 화면이 떴습니다. 브라우저에서 완료해 주세요.", flush=True)
-                        await asyncio.sleep(2)
-                    else:
-                        await asyncio.sleep(1)
+            await page.goto("https://blog.naver.com/GoBlogWrite.naver", wait_until="domcontentloaded")
+            for _ in range(45):
+                cur_url = page.url or ""
+                if "PostWrite" in cur_url or "postwrite" in cur_url:
+                    print(f"    [✅ OK] 블로그 에디터 진입 완료: {cur_url}", flush=True)
+                    editor_ok = True
+                    break
+                if "nidlogin" in cur_url or "nid.naver.com" in cur_url:
+                    print("    ★ 에디터 진입 중 추가 로그인/확인 화면이 떴습니다. 브라우저에서 완료해 주세요.", flush=True)
+                    await asyncio.sleep(2)
+                else:
+                    await asyncio.sleep(1)
             await asyncio.sleep(2)
         except Exception as e:
-            print(f"    (에디터 세션 동기화 완료: {e})", flush=True)
+            print(f"    (에디터 세션 동기화 중 예외: {e})", flush=True)
 
-        # 쿠키 저장
+        # 쿠키 검증 후 저장 (NID_AUT / NID_SES 없으면 저장 중단)
         cookies = await ctx.cookies()
+        nid_aut = next((c for c in cookies if c["name"] == "NID_AUT"), None)
+        nid_ses = next((c for c in cookies if c["name"] == "NID_SES"), None)
+        if not nid_aut or not nid_ses:
+            print("\n" + "=" * 60)
+            print(f"❌ [실패] 인증 쿠키가 누락되었습니다! (NID_AUT={bool(nid_aut)}, NID_SES={bool(nid_ses)})")
+            print("   기존 쿠키 파일은 덮어쓰지 않았습니다. 다시 실행해 로그인을 완료해 주세요.")
+            print("=" * 60 + "\n")
+            await browser.close()
+            sys.exit(1)
+
         os.makedirs(DATA_DIR, exist_ok=True)
         with open(COOKIE_PATH, "w", encoding="utf-8") as f:
             json.dump(cookies, f, ensure_ascii=False, indent=2)
 
-        nid_aut = next((c for c in cookies if c["name"] == "NID_AUT"), None)
-        exp = nid_aut.get("expires", -1) if nid_aut else -1
+        exp = nid_aut.get("expires", -1)
         print(f"\n============================================================")
-        print(f"✅ [완료] 최신 쿠키 {len(cookies)}개가 정상 저장되었습니다!")
+        print(f"✅ [완료] 최신 쿠키 {len(cookies)}개가 정상 저장되었습니다! (에디터 확인: {'OK' if editor_ok else '미확인'})")
         print(f"   저장 위치: {COOKIE_PATH}")
         if exp and exp > 0:
             exp_dt = datetime.datetime.fromtimestamp(exp).strftime("%Y-%m-%d %H:%M:%S")
             print(f"   [장기 쿠키 확인] NID_AUT 만료 예정: {exp_dt}")
         else:
-            print("   ⚠️ [경고] NID_AUT 가 세션 쿠키(expires=-1)로 저장되었습니다!")
-            print("      '로그인 상태 유지'가 꺼져 있었을 수 있습니다.")
-            print("      GitHub Actions 에서 금방 로그인이 풀릴 수 있으니 재발급을 권장합니다.")
+            print("   ⚠️ [참고] NID_AUT 가 세션 쿠키(expires=-1)입니다 (NID_AUT/NID_SES 자체는 포함됨).")
+            print("      '로그인 상태 유지'가 켜져 있었다면 정상 동작할 수 있습니다.")
         print(f"============================================================\n")
 
         await browser.close()
