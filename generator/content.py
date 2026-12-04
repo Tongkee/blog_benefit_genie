@@ -191,11 +191,12 @@ IMAGE_LABELS: {사진1 텍스트 카드 내용 한글 15자 이내},{사진2 텍
 """
 
 
-# 무료 모델 폴백 체인: gemini-2.5-flash 가 503(모델별 과부하)이면 다음 모델로 전환.
+# 무료 모델 폴백 체인: gemini-2.5-flash 가 429/503이면 다음 모델로 전환.
 # 같은 GOOGLE_API_KEY·google-genai 그대로 쓰므로 추가 키/패키지·비용 없음.
-# gemini-2.0-flash 는 404(폐기)라 제외. flash-lite 는 503 상황에서 생성 성공 확인됨.
-# pro 는 무료 한도가 빡빡하지만 둘 다 막혔을 때의 최후 보루.
-_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+# gemini-2.0-flash 는 404(폐기)되어 gemini-3.8-flash 로 교체 (2026-12-04).
+# google-genai 3.x 에서 기본 API 버전이 v1 으로 바뀌어 flash-lite 의 system_instruction 이
+# 400 거절되므로 http_options={"api_version": "v1beta"} 를 명시한다.
+_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"]
 
 
 def _gen_text(
@@ -203,9 +204,9 @@ def _gen_text(
     max_output_tokens: int, temperature: float,
     use_search: bool = False,
 ) -> str:
-    """Gemini 생성 + 모델 폴백. 한 모델이 503/오류/빈응답이면 다음 모델로. 모두 실패 시 예외.
+    """Gemini 생성 + 모델 폴백. 한 모델이 429/503/오류/빈응답이면 다음 모델로. 모두 실패 시 예외.
     use_search=True: Google Search Grounding 활성화 — 실시간 최신 정보를 검색 후 생성."""
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
     last_err: Exception | None = None
     tools = [gtypes.Tool(google_search=gtypes.GoogleSearch())] if use_search else None
     for i, model in enumerate(_GEMINI_MODELS):

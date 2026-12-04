@@ -3,6 +3,7 @@
 로컬에서: python scripts/get_cookies.py
 """
 import asyncio
+import datetime
 import json
 import os
 import sys
@@ -64,19 +65,40 @@ async def main():
         await page.goto("https://nid.naver.com/nidlogin.login")
         await page.wait_for_timeout(1000)
 
-        # '로그인 상태 유지' 체크박스 자동 활성화 (30~90일 장기 쿠키 발급용)
+        # 1) '로그인 상태 유지' 체크박스: 꺼져 있을 때만 활성화 (이미 켜져 있으면 유지)
         try:
-            keep_label = page.locator("label[for='keep'], #keep, .keep_check").first
-            if await keep_label.count():
-                await keep_label.click()
-                print("    [설정] '로그인 상태 유지' 체크박스 자동 선택 완료 (장기 유지 쿠키)")
+            keep_input = page.locator("#keep, input[name='nvlong']").first
+            if await keep_input.count():
+                if not await keep_input.is_checked():
+                    keep_label = page.locator("label[for='keep']").first
+                    if await keep_label.count():
+                        await keep_label.click()
+                    else:
+                        await keep_input.check(force=True)
+                    print("    [설정] '로그인 상태 유지' 체크박스 ON 완료 (장기 유지 쿠키)")
+                else:
+                    print("    [설정] '로그인 상태 유지' 이미 ON 상태")
+        except Exception:
+            pass
+
+        # 2) 'IP 보안' 스위치: GitHub Actions(해외 IP) 세션 즉시 무효화 방지를 위해 OFF 시도
+        try:
+            ip_input = page.locator("#switch, input[name='ip_check']").first
+            if await ip_input.count() and await ip_input.is_checked():
+                ip_label = page.locator("label[for='switch'], .ip_check label").first
+                if await ip_label.count():
+                    await ip_label.click()
+                else:
+                    await ip_input.uncheck(force=True)
+                print("    [설정] 'IP 보안' 스위치 OFF 완료 (해외 러너 세션 유지용)")
         except Exception:
             pass
 
         print("\n" + "=" * 60)
-        print("★ [보안 안내] 네이버 계정 보호조치를 방지하기 위해")
-        print("  열린 브라우저 창에서 아이디와 비밀번호를 직접 입력하여 로그인해 주세요.")
-        print("  ('로그인 상태 유지'가 켜져 있어야 매번 로그인이 풀리지 않고 30~90일간 유지됩니다)")
+        print("★ [필수 확인] 열린 브라우저 창에서 로그인 전 아래 2가지를 꼭 확인하세요:")
+        print("  1. '로그인 상태 유지' : ✅ ON  (체크되어 있어야 장기 쿠키 발급)")
+        print("  2. 'IP 보안'          : ⬜ OFF (켜져 있으면 GitHub Actions 해외 IP에서 즉시 로그아웃됨)")
+        print("  확인 후 아이디와 비밀번호를 직접 입력하여 로그인해 주세요.")
         print("=" * 60 + "\n")
 
         print("[2] 로그인 완료 대기 중... (최대 300초)")
@@ -121,10 +143,18 @@ async def main():
         with open(COOKIE_PATH, "w", encoding="utf-8") as f:
             json.dump(cookies, f, ensure_ascii=False, indent=2)
 
-        names = [c["name"] for c in cookies]
+        nid_aut = next((c for c in cookies if c["name"] == "NID_AUT"), None)
+        exp = nid_aut.get("expires", -1) if nid_aut else -1
         print(f"\n============================================================")
         print(f"✅ [완료] 최신 쿠키 {len(cookies)}개가 정상 저장되었습니다!")
         print(f"   저장 위치: {COOKIE_PATH}")
+        if exp and exp > 0:
+            exp_dt = datetime.datetime.fromtimestamp(exp).strftime("%Y-%m-%d %H:%M:%S")
+            print(f"   [장기 쿠키 확인] NID_AUT 만료 예정: {exp_dt}")
+        else:
+            print("   ⚠️ [경고] NID_AUT 가 세션 쿠키(expires=-1)로 저장되었습니다!")
+            print("      '로그인 상태 유지'가 꺼져 있었을 수 있습니다.")
+            print("      GitHub Actions 에서 금방 로그인이 풀릴 수 있으니 재발급을 권장합니다.")
         print(f"============================================================\n")
 
         await browser.close()
