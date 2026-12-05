@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-06",
+    "timestamp": "2026-12-06T00:45:23.739667+09:00",
+    "run_slot": "15",
+    "keyword": "사회초년생 첫 보험 우선순위",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "사회초년생 첫 보험 | 월 5만원대로 든든하게",
+    "tags": [
+      "사회초년생보험",
+      "첫보험",
+      "실손보험",
+      "자동차보험",
+      "건강보험",
+      "보험가입요령",
+      "20대보험"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224505578717",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "사회초년생은 실손 보험과 건강 보험을 조합하여 월 5만원 내외로 가입할 수 있으며, 20대 후반 남성 기준 월 보험료는 약 4~6만원 수준이다.",
+    "claim_numbers": [
+      {
+        "value": "월 5만원",
+        "source": "보험다모아, 2026년 기준."
+      },
+      {
+        "value": "월 4~6만원",
+        "source": "보험다모아, 2026년 기준."
+      },
+      {
+        "value": "월 1~2만원대",
+        "source": null
+      },
+      {
+        "value": "월 3~4만원대",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-10-24",
     "timestamp": "2026-10-24T21:52:14.754341+09:00",
     "run_slot": "17",
