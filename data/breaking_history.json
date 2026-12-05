@@ -806,5 +806,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "openai-nvidia-코스피사이드카": {
+  "date": "2026-12-05",
+  "at": "2026-12-05T16:59:16.322179+09:00",
+  "issue": "'오픈아이발 충격' 코스피·코스닥 사이드카 발동 및 엔비디아 리스크",
+  "track": "finance",
+  "urgency": 5,
+  "dispatched": true
  }
 }
