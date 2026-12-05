@@ -814,5 +814,13 @@
   "track": "finance",
   "urgency": 5,
   "dispatched": true
+ },
+ "반도체-코스피-사이드카": {
+  "date": "2026-12-06",
+  "at": "2026-12-06T02:17:03.721786+09:00",
+  "issue": "반도체 투심 급반전으로 코스피 매도 사이드카 발동",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
