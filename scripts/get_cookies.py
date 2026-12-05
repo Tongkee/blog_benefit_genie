@@ -56,7 +56,11 @@ async def main():
         browser = None
         for ch in ("chrome", "msedge", None):
             try:
-                browser = await pw.chromium.launch(headless=False, channel=ch)
+                browser = await pw.chromium.launch(
+                    headless=False,
+                    channel=ch,
+                    args=["--disable-blink-features=AutomationControlled"],
+                )
                 print(f"[브라우저] {ch or 'bundled chromium'} 사용")
                 break
             except Exception as e:
@@ -64,12 +68,9 @@ async def main():
         if browser is None:
             print("[ERROR] 사용 가능한 브라우저가 없습니다 (Chrome/Edge 설치 필요)")
             sys.exit(1)
-        ctx = await browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/125.0.0.0 Safari/537.36"
-            )
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 900})
+        await ctx.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
         )
         page = await ctx.new_page()
 
@@ -129,10 +130,16 @@ async def main():
             sys.exit(1)
 
         await asyncio.sleep(2)
-        print("\n🎉 [3] 네이버 로그인 성공 확인! (NID_AUT + NID_SES 감지됨)")
+        pre_cookies = await ctx.cookies()
+        pre_aut = next((c for c in pre_cookies if c["name"] == "NID_AUT"), None)
+        pre_exp = pre_aut.get("expires", -1) if pre_aut else -1
+        pre_exp_str = datetime.datetime.fromtimestamp(pre_exp).strftime("%Y-%m-%d %H:%M:%S") if pre_exp and pre_exp > 0 else "session"
+        print(f"\n🎉 [3] 네이버 로그인 성공 확인! (NID_AUT={bool(pre_aut)}, 만료={pre_exp_str}, 현재URL={page.url})")
         print("👉 [4] 블로그 글쓰기 에디터 세션을 동기화하는 중입니다. 잠시만 기다려주세요...", flush=True)
         editor_ok = False
         try:
+            await page.goto("https://section.blog.naver.com/BlogHome.naver", wait_until="domcontentloaded")
+            await asyncio.sleep(2)
             await page.goto("https://blog.naver.com/GoBlogWrite.naver", wait_until="domcontentloaded")
             for _ in range(45):
                 cur_url = page.url or ""
@@ -155,8 +162,9 @@ async def main():
         nid_ses = next((c for c in cookies if c["name"] == "NID_SES"), None)
         if not nid_aut or not nid_ses:
             print("\n" + "=" * 60)
-            print(f"❌ [실패] 인증 쿠키가 누락되었습니다! (NID_AUT={bool(nid_aut)}, NID_SES={bool(nid_ses)})")
-            print("   기존 쿠키 파일은 덮어쓰지 않았습니다. 다시 실행해 로그인을 완료해 주세요.")
+            print(f"❌ [실패] 에디터 이동 후 인증 쿠키가 사라졌습니다! (NID_AUT={bool(nid_aut)}, NID_SES={bool(nid_ses)}, URL={page.url})")
+            print(f"   (참고: 로그인 직후에는 NID_AUT={bool(pre_aut)}, 만료={pre_exp_str} 였습니다)")
+            print("   기존 쿠키 파일은 덮어쓰지 않았습니다.")
             print("=" * 60 + "\n")
             await browser.close()
             sys.exit(1)
