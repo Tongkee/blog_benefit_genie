@@ -77,34 +77,38 @@ async def main():
         await page.goto("https://nid.naver.com/nidlogin.login")
         await page.wait_for_timeout(1000)
 
-        # 1) '로그인 상태 유지' 체크박스: 꺼져 있을 때만 활성화 (이미 켜져 있으면 유지)
+        # 1) '로그인 상태 유지' 체크박스 (#loginStay): 반드시 label 클릭으로 value='on' 전환
         try:
-            keep_input = page.locator("#keep, input[name='nvlong']").first
+            keep_input = page.locator("#loginStay, #keep, input[name='nvlong']").first
             if await keep_input.count():
-                if not await keep_input.is_checked():
-                    keep_label = page.locator("label[for='keep']").first
+                keep_id = await keep_input.get_attribute("id") or "loginStay"
+                if not await keep_input.is_checked() or (await keep_input.get_attribute("value")) == "off":
+                    keep_label = page.locator(f"label[for='{keep_id}']").first
                     if await keep_label.count():
                         await keep_label.click()
                     else:
-                        await keep_input.check(force=True)
-                    print("    [설정] '로그인 상태 유지' 체크박스 ON 완료 (장기 유지 쿠키)")
-                else:
-                    print("    [설정] '로그인 상태 유지' 이미 ON 상태")
-        except Exception:
-            pass
+                        await keep_input.click(force=True)
+                    await page.wait_for_timeout(300)
+                val = await keep_input.get_attribute("value")
+                chk = await keep_input.is_checked()
+                print(f"    [설정] '로그인 상태 유지' 상태: checked={chk}, value={val}")
+        except Exception as e:
+            print(f"    [경고] '로그인 상태 유지' 자동 설정 실패: {e}")
 
-        # 2) 'IP 보안' 스위치: GitHub Actions(해외 IP) 세션 즉시 무효화 방지를 위해 OFF 시도
+        # 2) 'IP 보안' 스위치 (#switchIP): GitHub Actions(해외 IP) 세션 무효화 방지를 위해 OFF
         try:
-            ip_input = page.locator("#switch, input[name='ip_check']").first
+            ip_input = page.locator("#switchIP, #switch, input[name='ipcheck'], input[name='ip_check']").first
             if await ip_input.count() and await ip_input.is_checked():
-                ip_label = page.locator("label[for='switch'], .ip_check label").first
+                ip_id = await ip_input.get_attribute("id") or "switchIP"
+                ip_label = page.locator(f"label[for='{ip_id}']").first
                 if await ip_label.count():
                     await ip_label.click()
                 else:
-                    await ip_input.uncheck(force=True)
-                print("    [설정] 'IP 보안' 스위치 OFF 완료 (해외 러너 세션 유지용)")
-        except Exception:
-            pass
+                    await ip_input.click(force=True)
+                await page.wait_for_timeout(300)
+                print(f"    [설정] 'IP 보안' 스위치 OFF 완료 (checked={await ip_input.is_checked()})")
+        except Exception as e:
+            print(f"    [경고] 'IP 보안' 자동 OFF 실패: {e}")
 
         print("\n" + "=" * 60)
         print("★ [필수 확인] 열린 브라우저 창에서 로그인 전 아래 2가지를 꼭 확인하세요:")
@@ -132,7 +136,7 @@ async def main():
             await page.goto("https://blog.naver.com/GoBlogWrite.naver", wait_until="domcontentloaded")
             for _ in range(45):
                 cur_url = page.url or ""
-                if "PostWrite" in cur_url or "postwrite" in cur_url:
+                if any(k in cur_url for k in ("PostWrite", "postwrite", "Redirect=Write")):
                     print(f"    [✅ OK] 블로그 에디터 진입 완료: {cur_url}", flush=True)
                     editor_ok = True
                     break
