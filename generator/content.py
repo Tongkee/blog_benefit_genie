@@ -191,12 +191,11 @@ IMAGE_LABELS: {사진1 텍스트 카드 내용 한글 15자 이내},{사진2 텍
 """
 
 
-# 무료 모델 폴백 체인: gemini-2.5-flash 가 429/503이면 다음 모델로 전환.
-# 같은 GOOGLE_API_KEY·google-genai 그대로 쓰므로 추가 키/패키지·비용 없음.
-# gemini-2.0-flash 는 404(폐기)되어 gemini-3.8-flash 로 교체 (2026-12-04).
+# 무료 모델 폴백 체인: gemini-2.5-flash 가 429/503이면 gemini-3.8-flash 우선 전환
+# (flash-lite 는 경량 모델이라 복잡한 표 2쌍·FAQ 구조 게이트 통과율이 낮아 최후 폴백으로 배치).
 # google-genai 3.x 에서 기본 API 버전이 v1 으로 바뀌어 flash-lite 의 system_instruction 이
 # 400 거절되므로 http_options={"api_version": "v1beta"} 를 명시한다.
-_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"]
+_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-2.5-flash-lite"]
 
 
 def _gen_text(
