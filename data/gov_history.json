@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-06",
+    "timestamp": "2026-12-06T16:36:02.377419+09:00",
+    "run_slot": "16",
+    "keyword": "주거급여 신청 자격 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "2026 주거급여 | 4인 가구 최대 311만원 받는 조건",
+    "tags": [
+      "주거급여",
+      "주거급여신청",
+      "2026주거급여",
+      "복지로",
+      "기준중위소득",
+      "정부지원금",
+      "청년분리지급"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224506138765",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 기준 중위소득 48% 이하 가구는 주거급여 지원 대상에 해당하며 4인 가구 선정기준은 월 3,117,474원 미만이다.",
+    "claim_numbers": [
+      {
+        "value": "48%",
+        "source": null
+      },
+      {
+        "value": "3,117,474원",
+        "source": null
+      }
+    ],
+    "verify_event": "2026년 기준 중위소득 고시 발표",
+    "verify_date": "2026-08-31"
+  },
+  {
     "date": "2026-10-25",
     "timestamp": "2026-10-25T13:44:12.478210+09:00",
     "run_slot": "13",
