@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-06",
+    "timestamp": "2026-12-06T22:28:53.478897+09:00",
+    "run_slot": "13",
+    "keyword": "주택연금 가입 조건 수령액",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 주택연금 가입조건·수령액 총정리 | 월 OO만원 받는 법",
+    "tags": [
+      "주택연금",
+      "주택연금조건",
+      "주택연금수령액",
+      "연금저축",
+      "부동산노후대책",
+      "주택담보노후연금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224506466708",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "주택연금은 만 55세 이상 1주택 보유자 중 주택가격 9억원 이하인 자가 가입할 수 있으며, 60세 남성이 5억원 주택으로 가입 시 월 약 140만원의 연금을 수령한다.",
+    "claim_numbers": [
+      {
+        "value": "55세",
+        "source": "한국주택금융공사"
+      },
+      {
+        "value": "9억원",
+        "source": "한국주택금융공사"
+      },
+      {
+        "value": "5억원",
+        "source": null
+      },
+      {
+        "value": "140만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-10-24",
     "timestamp": "2026-10-24T23:16:12.197307+09:00",
     "run_slot": "19",
