@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-07",
+    "timestamp": "2026-12-07T02:17:42.983127+09:00",
+    "run_slot": "17",
+    "keyword": "프리랜서 종합소득세 신고 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 프리랜서 종합소득세, 최대 100만원 환급 받는 신고 방법",
+    "tags": [
+      "프리랜서종합소득세",
+      "종합소득세신고",
+      "종합소득세환급",
+      "사업소득세",
+      "세금절세"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224506634189",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 기준, 필요 경비와 각종 공제를 잘 활용하면 납부할 세금을 최대 100만원 이상 줄일 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "100만원",
+        "source": null
+      }
+    ],
+    "verify_event": "국세청 홈택스 종합소득세 신고",
+    "verify_date": "2026-05-31"
+  },
+  {
     "date": "2026-12-05",
     "timestamp": "2026-12-05T04:00:33.423637+09:00",
     "run_slot": "19",
