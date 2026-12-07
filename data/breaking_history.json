@@ -822,5 +822,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "lg엔솔-사이버공급-생산중단": {
+  "date": "2026-12-07",
+  "at": "2026-12-07T17:30:22.554555+09:00",
+  "issue": "LG엔솔 사이버 공격으로 전 세계 생산 전면 중단 및 2차전지 주가 약세",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
