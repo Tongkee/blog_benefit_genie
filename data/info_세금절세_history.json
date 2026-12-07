@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-08",
+    "timestamp": "2026-12-08T04:04:26.629520+09:00",
+    "run_slot": "15",
+    "keyword": "자녀 세액공제 조건 금액",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 자녀 세액공제 | 최대 100만원 환급 조건",
+    "tags": [
+      "자녀세액공제",
+      "연말정산",
+      "세금환급",
+      "종합소득세",
+      "절세방법",
+      "2026년세법",
+      "소득공제"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224508001037",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 연말정산에서는 자녀 세액공제를 통해 자녀 1인당 50만원씩, 최대 100만원까지 환급받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "100만원",
+        "source": "국세청, 2026년 기준 자녀 세액공제."
+      },
+      {
+        "value": "1.2억원",
+        "source": "국세청, 2026년 기준 자녀 세액공제."
+      },
+      {
+        "value": "50만원",
+        "source": "국세청, 2026년 기준 자녀 세액공제."
+      },
+      {
+        "value": "2명",
+        "source": "국세청, 2026년 기준 자녀 세액공제."
+      },
+      {
+        "value": "7,000만원",
+        "source": "국세청, 2026년 기준 자녀 세액공제."
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-07",
     "timestamp": "2026-12-07T02:17:42.983127+09:00",
     "run_slot": "17",
