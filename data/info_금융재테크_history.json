@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-08",
+    "timestamp": "2026-12-08T08:57:01.557926+09:00",
+    "run_slot": "19",
+    "keyword": "노란우산공제 소득공제",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 노란우산공제 | 소득공제 500만원 받는 조건 총정리",
+    "tags": [
+      "노란우산공제",
+      "소득공제",
+      "사업자세금",
+      "재테크",
+      "세금절약",
+      "개인사업자"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224508132693",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "노란우산공제는 연간 최대 500만원(법인 대표 1,000만원)까지 종합소득세 신고 시 소득공제가 가능하다.",
+    "claim_numbers": [
+      {
+        "value": "500만원",
+        "source": "중소기업중앙회"
+      },
+      {
+        "value": "1,000만원",
+        "source": null
+      },
+      {
+        "value": "10억원",
+        "source": null
+      },
+      {
+        "value": "600만원",
+        "source": null
+      },
+      {
+        "value": "41만 6천원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-05",
     "timestamp": "2026-12-05T22:24:23.724770+09:00",
     "run_slot": "13",
