@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-07",
+    "timestamp": "2026-12-07T17:10:20.652090+09:00",
+    "run_slot": "17",
+    "keyword": "아동수당 신청 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "아동수당 신청 조건 | 매월 10만원 이렇게 받으세요",
+    "tags": [
+      "아동수당",
+      "아동수당신청",
+      "복지로",
+      "정부지원금",
+      "2026아동수당",
+      "육아지원",
+      "아동수당자격"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224507437270",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "아동수당 제도를 통해 만 8세 미만 아동에게 매월 10만 원이 지급되며, 출생일 기준 60일 이내에 신청해야 태어난 달부터 소급 적용을 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "만 8세",
+        "source": null
+      },
+      {
+        "value": "10만 원",
+        "source": null
+      },
+      {
+        "value": "60일",
+        "source": null
+      },
+      {
+        "value": "2026년",
+        "source": null
+      },
+      {
+        "value": "6개월",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-06",
     "timestamp": "2026-12-06T16:36:02.377419+09:00",
     "run_slot": "16",
