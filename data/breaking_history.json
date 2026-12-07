@@ -830,5 +830,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "테슬라-스페이스X-합병무산": {
+  "date": "2026-12-08",
+  "at": "2026-12-08T08:52:21.086008+09:00",
+  "issue": "테슬라-스페이스X 합병 무산…4700조 머스크 제국 좌절",
+  "track": "tech",
+  "urgency": 4,
+  "dispatched": true
  }
 }
