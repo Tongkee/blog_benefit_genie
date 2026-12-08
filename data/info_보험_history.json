@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-09",
+    "timestamp": "2026-12-09T03:32:39.438939+09:00",
+    "run_slot": "15",
+    "keyword": "어린이보험 필수 특약",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "2026 어린이보험 | 필수 특약 월 1.25만원으로 연 15만원 절약",
+    "tags": [
+      "어린이보험",
+      "필수특약",
+      "보험료절약",
+      "보험가입",
+      "어린이보험추천",
+      "태아보험"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224509314336",
+    "images_count": 2,
+    "images_inserted": 2,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "어린이보험은 임신 22주 이내 태아부터 출생 후 만 10세 이하 아동까지 가입 가능하며, 10대 질병 및 상해 관련 특약을 중심으로 월 1.25만원 추가 납입 시 연간 최대 15만원의 보험료 절감 효과가 있다.",
+    "claim_numbers": [
+      {
+        "value": "월 1.25만원",
+        "source": "보험개발원, 2026년 기준."
+      },
+      {
+        "value": "연 15만원",
+        "source": "보험개발원, 2026년 기준."
+      },
+      {
+        "value": "임신 22주차",
+        "source": null
+      },
+      {
+        "value": "만 10세",
+        "source": null
+      },
+      {
+        "value": "월 10만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-06",
     "timestamp": "2026-12-06T00:45:23.739667+09:00",
     "run_slot": "15",
