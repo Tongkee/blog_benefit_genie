@@ -846,5 +846,13 @@
   "track": "tech",
   "urgency": 4,
   "dispatched": true
+ },
+ "삼성전자-모덱서스-인수": {
+  "date": "2026-12-09",
+  "at": "2026-12-09T08:37:02.162707+09:00",
+  "issue": "삼성전자, 美 모덱서스 19조원 인수",
+  "track": "tech",
+  "urgency": 4,
+  "dispatched": true
  }
 }
