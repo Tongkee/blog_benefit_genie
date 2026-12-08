@@ -838,5 +838,13 @@
   "track": "tech",
   "urgency": 4,
   "dispatched": true
+ },
+ "nhn클라우드-페이코-개인정보유출": {
+  "date": "2026-12-08",
+  "at": "2026-12-08T19:59:48.597281+09:00",
+  "issue": "NHN클라우드 해킹 및 페이코 회원정보 유출",
+  "track": "tech",
+  "urgency": 4,
+  "dispatched": true
  }
 }
