@@ -62,36 +62,153 @@ def _scene_for(keyword: str, category: str, api_key: str) -> str:
     return fallback
 
 
+_IMAGE_MODELS = (
+    "gemini-3.1-flash-image",
+    "gemini-2.5-flash-image",
+    "gemini-3.1-flash-lite-image",
+)
+
+_CAT_PALETTE = {
+    "금융재테크": ("#EEF6FF", "#2563EB", "#DBEAFE", "💰"),
+    "세금절세": ("#F0FDF4", "#15803D", "#DCFCE7", "🧾"),
+    "보험": ("#FEF3C7", "#B45309", "#FDE68A", "🛡️"),
+    "부동산주거": ("#F5F3FF", "#6D28D9", "#EDE9FE", "🏠"),
+    "정부지원혜택": ("#ECFEFF", "#0E7490", "#CFFAFE", "🏛️"),
+    "gov": ("#ECFEFF", "#0E7490", "#CFFAFE", "🏛️"),
+    "tech": ("#F1F5F9", "#0F172A", "#E2E8F0", "💻"),
+}
+
+
+def _render_svg_editorial_card(keyword: str, category: str, width: int = 1080) -> str | None:
+    """무료 티어 429 등 AI 이미지 생성 불가 시 Playwright로 깔끔한 16:9 에디토리얼 일러스트 카드 렌더링."""
+    import html as _html
+    from playwright.sync_api import sync_playwright
+
+    bg, accent, badge_bg, icon = _CAT_PALETTE.get(category, ("#F8FAFC", "#2563EB", "#E0F2FE", "📌"))
+    cat_label = _CAT_LABEL.get(category, category or "생활정보")
+    kw_esc = _html.escape((keyword or "핵심 가이드").strip())
+    cat_esc = _html.escape(cat_label)
+    height = round(width * 9 / 16)
+
+    doc = f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    width: {width}px; height: {height}px;
+    background: linear-gradient(135deg, {bg} 0%, #FFFFFF 100%);
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }}
+  .deco1 {{
+    position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    background: {badge_bg}; opacity: 0.55; top: -110px; right: -90px;
+  }}
+  .deco2 {{
+    position: absolute; width: 260px; height: 260px; border-radius: 50%;
+    background: {badge_bg}; opacity: 0.4; bottom: -80px; left: -60px;
+  }}
+  .card {{
+    position: relative; z-index: 2;
+    width: 84%; background: rgba(255,255,255,0.92);
+    border: 2px solid {badge_bg}; border-radius: 28px;
+    padding: 52px 58px; box-shadow: 0 18px 42px rgba(15,23,42,0.08);
+    display: flex; align-items: center; gap: 40px;
+  }}
+  .icon-box {{
+    flex: 0 0 148px; height: 148px; border-radius: 32px;
+    background: {badge_bg}; display: flex; align-items: center; justify-content: center;
+    font-size: 74px;
+  }}
+  .text-box {{ flex: 1; }}
+  .badge {{
+    display: inline-block; background: {accent}; color: #fff;
+    font-size: 20px; font-weight: 700; padding: 8px 18px;
+    border-radius: 999px; margin-bottom: 18px; letter-spacing: -0.3px;
+  }}
+  .title {{
+    font-size: 42px; font-weight: 800; color: #0F172A;
+    line-height: 1.32; word-break: keep-all; letter-spacing: -1px;
+  }}
+  .sub {{
+    margin-top: 16px; font-size: 22px; color: #475569; font-weight: 500;
+  }}
+</style></head>
+<body>
+  <div class="deco1"></div><div class="deco2"></div>
+  <div class="card">
+    <div class="icon-box">{icon}</div>
+    <div class="text-box">
+      <div class="badge">{cat_esc} 핵심 가이드</div>
+      <div class="title">{kw_esc}</div>
+      <div class="sub">2026년 최신 기준 · 핵심 조건과 신청 포인트 한눈에 정리</div>
+    </div>
+  </div>
+</body></html>"""
+    try:
+        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
+        tmp.close()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.set_content(doc, wait_until="load")
+            page.screenshot(path=tmp.name)
+            browser.close()
+        logger.info(f"에디토리얼 일러스트(HTML 폴백) 생성: {keyword!r} [{category}] → {tmp.name}")
+        return tmp.name
+    except Exception as e:
+        logger.warning(f"에디토리얼 일러스트 HTML 폴백 실패(무시): {e}")
+        return None
+
+
 def generate_editorial_illustration(
     keyword: str, category: str = "금융재테크", api_key: str = "",
     width: int = 1080,
 ) -> str | None:
-    """주제 맞춤 플랫 벡터 일러스트 PNG 생성 → 임시파일 경로. 실패 시 None."""
+    """주제 맞춤 플랫 벡터 일러스트 PNG 생성 → 임시파일 경로.
+    1순위: Gemini 최신 이미지 모델(generate_content + IMAGE 모달리티)
+    2순위: 무료 티어 429 등 실패 시 Playwright HTML+SVG 에디토리얼 카드 폴백."""
     api_key = api_key or os.getenv("GOOGLE_API_KEY", "")
-    if not api_key:
-        return None
-    try:
-        from google import genai
-        from google.genai import types as gtypes
-        scene = _scene_for(keyword, category, api_key)
-        client = genai.Client(api_key=api_key)
-        resp = client.models.generate_images(
-            model="imagen-4.0-fast-generate-001",
-            prompt=f"{_STYLE} {scene}",
-            config=gtypes.GenerateImagesConfig(
-                number_of_images=1, aspect_ratio="16:9", output_mime_type="image/png",
-            ),
-        )
-        b = resp.generated_images[0].image.image_bytes
-        from PIL import Image as PILImage
-        img = PILImage.open(io.BytesIO(b)).convert("RGB")
-        h = round(width * 9 / 16)
-        img = img.resize((width, h), PILImage.LANCZOS)
-        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
-        img.save(tmp.name, "PNG")
-        tmp.close()
-        logger.info(f"에디토리얼 일러스트 생성: {keyword!r} [{category}] → {tmp.name}")
-        return tmp.name
-    except Exception as e:
-        logger.warning(f"에디토리얼 일러스트 생성 실패(무시): {e}")
-        return None
+    if api_key:
+        try:
+            from google import genai
+            from google.genai import types as gtypes
+            from PIL import Image as PILImage
+
+            scene = _scene_for(keyword, category, api_key)
+            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+            img_bytes = None
+            for model in _IMAGE_MODELS:
+                try:
+                    resp = client.models.generate_content(
+                        model=model,
+                        contents=f"{_STYLE} {scene}",
+                        config=gtypes.GenerateContentConfig(response_modalities=["IMAGE"]),
+                    )
+                    for cand in (getattr(resp, "candidates", None) or []):
+                        content = getattr(cand, "content", None)
+                        for part in (getattr(content, "parts", None) or []):
+                            inline = getattr(part, "inline_data", None)
+                            if inline and getattr(inline, "data", None):
+                                img_bytes = inline.data
+                                break
+                        if img_bytes:
+                            break
+                    if img_bytes:
+                        logger.info(f"에디토리얼 AI 일러스트 생성({model}): {keyword!r} [{category}]")
+                        break
+                except Exception as me:
+                    logger.warning(f"AI 일러스트 {model} 실패 → 다음 모델: {str(me)[:90]}")
+            if img_bytes:
+                img = PILImage.open(io.BytesIO(img_bytes)).convert("RGB")
+                h = round(width * 9 / 16)
+                img = img.resize((width, h), PILImage.LANCZOS)
+                tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
+                img.save(tmp.name, "PNG")
+                tmp.close()
+                return tmp.name
+        except Exception as e:
+            logger.warning(f"에디토리얼 AI 일러스트 생성 실패 — HTML 폴백 전환: {e}")
+
+    return _render_svg_editorial_card(keyword, category, width=width)

@@ -4385,11 +4385,39 @@ async def _post(
         except Exception as e:
             logger.warning(f"링크카드 정렬 예외(계속): {e}")
 
-        # ── 진짜 네이버 표 삽입 (다중 표 지원) ──
+        # ── 진짜 네이버 표 삽입 (다중 표 지원) + HTML→PNG 표 이미지 폴백/옵션 ──
+        force_table_img = (os.environ.get("TABLE_AS_IMAGE") or "").lower() == "true"
         for ti, (tdata, tanchor) in enumerate(table_jobs):
             try:
-                ok_tbl = await _insert_table(write_page, tdata, tanchor)
-                logger.info(f"표 {ti+1}/{len(table_jobs)} 삽입 {'성공' if ok_tbl else '실패(본문 유지)'} (앵커: {tanchor[:20]})")
+                from poster.table_image import parse_pipe_table, render_table_png_async
+                parsed_rows = parse_pipe_table(_strip_markers(tdata))
+                col_cnt = len(parsed_rows[0]) if parsed_rows else 0
+                use_img_first = force_table_img or col_cnt >= 4
+
+                ok_tbl = False
+                if not use_img_first:
+                    ok_tbl = await _insert_table(write_page, tdata, tanchor)
+
+                if not ok_tbl:
+                    reason = "TABLE_AS_IMAGE" if force_table_img else (f"{col_cnt}열 표" if col_cnt >= 4 else "SE 표 실패 폴백")
+                    png_path = await render_table_png_async(
+                        browser, _strip_markers(tdata), category=category
+                    )
+                    if png_path:
+                        try:
+                            await _move_cursor_after_text(write_page, tanchor)
+                            ok_tbl = await _insert_image_file(write_page, local_path=png_path, alt_text=f"{title} 핵심 요약표")
+                            if ok_tbl:
+                                logger.info(f"표 {ti+1}/{len(table_jobs)} PNG 이미지 삽입 성공 ({reason}, 앵커: {tanchor[:20]})")
+                        finally:
+                            try:
+                                os.remove(png_path)
+                            except OSError:
+                                pass
+                    else:
+                        logger.info(f"표 {ti+1}/{len(table_jobs)} 삽입 실패(본문 유지) (앵커: {tanchor[:20]})")
+                else:
+                    logger.info(f"표 {ti+1}/{len(table_jobs)} 삽입 성공 (앵커: {tanchor[:20]})")
             except Exception as e:
                 logger.warning(f"표 {ti+1} 삽입 예외(계속): {e}")
 
