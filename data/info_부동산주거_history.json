@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-10",
+    "timestamp": "2026-12-10T05:38:53.002298+09:00",
+    "run_slot": "15",
+    "keyword": "깡통전세 확인 방법",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 깡통전세 확인법 | 등기부등본·매물가 비교 핵심정리",
+    "tags": [
+      "깡통전세",
+      "전세사기",
+      "등기부등본",
+      "부동산계약",
+      "전세보증금",
+      "부동산정보",
+      "주거안정"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224510653424",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "전세가율이 주택 가격 대비 80%를 넘어가면 깡통전세 위험이 있으며, 보증금 3억원과 주택 가격 3억 5천만원 가정 시 전세가율은 약 85.7%이다.",
+    "claim_numbers": [
+      {
+        "value": "80%",
+        "source": null
+      },
+      {
+        "value": "3억원",
+        "source": null
+      },
+      {
+        "value": "3억 5천만원",
+        "source": null
+      },
+      {
+        "value": "85.7%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-06",
     "timestamp": "2026-12-06T22:28:53.478897+09:00",
     "run_slot": "13",
