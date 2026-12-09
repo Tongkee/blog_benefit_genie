@@ -79,8 +79,16 @@ _CAT_PALETTE = {
 }
 
 
+_RENDERED_HTML_FALLBACKS: set[tuple[str, str]] = set()
+
+
 def _render_svg_editorial_card(keyword: str, category: str, width: int = 1080) -> str | None:
-    """무료 티어 429 등 AI 이미지 생성 불가 시 Playwright로 깔끔한 16:9 에디토리얼 일러스트 카드 렌더링."""
+    """무료 티어 429 등 AI 이미지 생성 불가 시 Playwright로 깔끔한 16:9 에디토리얼 일러스트 카드 렌더링.
+    동일 (keyword, category) 중복 호출 시 같은 카드 2장 삽입을 막기 위해 1회만 생성한다."""
+    key = ((keyword or "").strip(), (category or "").strip())
+    if key in _RENDERED_HTML_FALLBACKS:
+        logger.info(f"에디토리얼 일러스트(HTML 폴백) 중복 스킵: {keyword!r} [{category}]")
+        return None
     import html as _html
     from playwright.sync_api import sync_playwright
 
@@ -155,6 +163,7 @@ def _render_svg_editorial_card(keyword: str, category: str, width: int = 1080) -
             page.set_content(doc, wait_until="load")
             page.screenshot(path=tmp.name)
             browser.close()
+        _RENDERED_HTML_FALLBACKS.add(key)
         logger.info(f"에디토리얼 일러스트(HTML 폴백) 생성: {keyword!r} [{category}] → {tmp.name}")
         return tmp.name
     except Exception as e:

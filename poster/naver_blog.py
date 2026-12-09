@@ -4456,6 +4456,27 @@ async def _post(
                 logger.warning(f"요약 블록 삽입 예외(계속): {e}")
 
         # ── 이미지 삽입 (best-effort): 단락 앵커 위치에 삽입, 실패해도 본문 유지 ──
+        # ★SHA-256 중복 이미지 제거(cd000242-sudo/naver imageHashUtils 패턴):
+        # 동일 파일 바이트가 2번 이상 넘어오면(예: 폴백 카드 중복 생성) 삽입 전에 차단한다.
+        if images:
+            import hashlib as _hashlib
+            _deduped_imgs: list[dict] = []
+            _seen_hashes: set[str] = set()
+            for _im in images:
+                _lp = _im.get("local_path") or ""
+                if _lp and os.path.exists(_lp):
+                    try:
+                        with open(_lp, "rb") as _f:
+                            _h = _hashlib.sha256(_f.read()).hexdigest()
+                        if _h in _seen_hashes:
+                            logger.warning(f"중복 이미지 감지(SHA-256 일치) — 스킵: {_lp}")
+                            continue
+                        _seen_hashes.add(_h)
+                    except Exception:
+                        pass
+                _deduped_imgs.append(_im)
+            images = _deduped_imgs
+
         images_inserted = 0
         MAX_IMG = 7
         if images and marker_positions:
