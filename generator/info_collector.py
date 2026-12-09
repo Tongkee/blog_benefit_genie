@@ -37,11 +37,21 @@ def _fetch_naver_news(keyword: str, display: int = 5) -> list[dict]:
         return []
     try:
         query = urllib.parse.quote(keyword)
-        url = f"https://openapi.naver.com/v1/search/news.json?query={query}&display={display}&sort=date"
-        req = urllib.request.Request(url, headers={
-            "X-Naver-Client-Id": client_id,
-            "X-Naver-Client-Secret": client_secret,
-        })
+        # 2026-07-31 이후 신규 발급 키는 NAVER API HUB(NCP, secret 40자) 사용
+        is_hub = len(client_secret.strip()) >= 20
+        if is_hub:
+            url = f"https://naverapihub.apigw.ntruss.com/search/v1/news?query={query}&display={display}&sort=date&format=json"
+            headers = {
+                "X-NCP-APIGW-API-KEY-ID": client_id.strip(),
+                "X-NCP-APIGW-API-KEY": client_secret.strip(),
+            }
+        else:
+            url = f"https://openapi.naver.com/v1/search/news.json?query={query}&display={display}&sort=date"
+            headers = {
+                "X-Naver-Client-Id": client_id.strip(),
+                "X-Naver-Client-Secret": client_secret.strip(),
+            }
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         items = data.get("items", [])

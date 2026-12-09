@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 KST = timezone(timedelta(hours=9))
 
 _DATALAB_URL = "https://openapi.naver.com/v1/datalab/search"
+_DATALAB_HUB_URL = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
 _CACHE_PATH = os.path.join(
     os.path.dirname(os.path.dirname(__file__)), "data", "datalab_cache.json"
 )
@@ -94,14 +95,26 @@ def _query_batch(
     }
 
     try:
-        resp = requests.post(
-            _DATALAB_URL,
-            json=body,
-            headers={
-                "X-Naver-Client-Id": client_id,
-                "X-Naver-Client-Secret": client_secret,
+        # 2026-07-31 이후 신규 발급 키는 NAVER API HUB(NCP, secret 40자) 사용
+        is_hub = len(client_secret.strip()) >= 20
+        url = _DATALAB_HUB_URL if is_hub else _DATALAB_URL
+        headers = (
+            {
+                "X-NCP-APIGW-API-KEY-ID": client_id.strip(),
+                "X-NCP-APIGW-API-KEY": client_secret.strip(),
                 "Content-Type": "application/json",
-            },
+            }
+            if is_hub
+            else {
+                "X-Naver-Client-Id": client_id.strip(),
+                "X-Naver-Client-Secret": client_secret.strip(),
+                "Content-Type": "application/json",
+            }
+        )
+        resp = requests.post(
+            url,
+            json=body,
+            headers=headers,
             timeout=10,
         )
         resp.raise_for_status()
