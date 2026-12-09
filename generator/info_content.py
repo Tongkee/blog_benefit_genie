@@ -7,7 +7,7 @@ import logging
 import re
 import time
 
-from generator.content import _gen_text, _parse_response, _IMAGE_MARKER
+from generator.content import _gen_text, _gen_json, _parse_response, _IMAGE_MARKER
 from generator.quality import (
     banmal_gate,
     find_nomad_structure_issues,
@@ -364,6 +364,112 @@ def _adapt_cfg_to_topic(cfg: dict, keyword: str) -> dict:
     return c
 
 
+_INFO_JSON_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": {"type": "STRING"},
+        "tags": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "intro_paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "summary_lines": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "sections": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "subheading": {"type": "STRING"},
+                    "paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
+                    "glossary_line": {"type": "STRING"},
+                    "table_rows": {"type": "ARRAY", "items": {"type": "STRING"}},
+                    "source_line": {"type": "STRING"},
+                },
+                "required": ["subheading", "paragraphs"],
+            },
+        },
+        "faq": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "q": {"type": "STRING"},
+                    "a": {"type": "STRING"},
+                },
+                "required": ["q", "a"],
+            },
+        },
+        "closing_paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
+    },
+    "required": [
+        "title", "tags", "intro_paragraphs", "summary_lines",
+        "sections", "faq", "closing_paragraphs",
+    ],
+}
+
+
+def _json_to_raw(data: dict) -> str:
+    """Structured Output JSON을 기존 _parse_response 호환 마커 텍스트(raw)로 변환."""
+    title = (data.get("title") or "").strip()
+    tags = [str(t).strip().lstrip("#") for t in (data.get("tags") or []) if str(t).strip()]
+    parts: list[str] = [
+        f"TITLE: {title}",
+        f"TAGS: {', '.join(tags[:10])}",
+        "---",
+        "[사진1]",
+    ]
+    for p in data.get("intro_paragraphs") or []:
+        s = str(p).strip()
+        if s:
+            parts.append(s)
+
+    summary_lines = [str(x).strip() for x in (data.get("summary_lines") or []) if str(x).strip()]
+    if summary_lines:
+        parts.append("[요약시작]\n" + "\n".join(summary_lines[:4]) + "\n[요약끝]")
+
+    sections = data.get("sections") or []
+    for idx, sec in enumerate(sections):
+        if not isinstance(sec, dict):
+            continue
+        sub = str(sec.get("subheading") or "").strip()
+        if sub:
+            parts.append(f"[구분선]\n[소제목] {sub}")
+        for p in sec.get("paragraphs") or []:
+            s = str(p).strip()
+            if s:
+                parts.append(s)
+        gloss = str(sec.get("glossary_line") or "").strip()
+        if gloss:
+            if not gloss.startswith("❓"):
+                gloss = f"❓ 용어: {gloss}"
+            parts.append(gloss)
+        t_rows = [str(r).strip() for r in (sec.get("table_rows") or []) if "|" in str(r)]
+        if len(t_rows) >= 2:
+            parts.append("[표시작]\n" + "\n".join(t_rows) + "\n[표끝]")
+        src = str(sec.get("source_line") or "").strip()
+        if src:
+            if "출처" not in src:
+                src = f"출처: {src}"
+            parts.append(src)
+        if idx == 1:
+            parts.append("[사진2]")
+
+    faq_items = data.get("faq") or []
+    faq_lines: list[str] = []
+    for item in faq_items[:4]:
+        if isinstance(item, dict):
+            q = str(item.get("q") or "").strip()
+            a = str(item.get("a") or "").strip()
+            if q and a:
+                faq_lines.append(f"Q. {q}\nA. {a}")
+    if faq_lines:
+        parts.append("[구분선]\n[소제목] 자주 묻는 질문\n[FAQ시작]\n" + "\n\n".join(faq_lines) + "\n[FAQ끝]")
+
+    for p in data.get("closing_paragraphs") or []:
+        s = str(p).strip()
+        if s:
+            parts.append(s)
+
+    return "\n\n".join(parts)
+
+
 def generate_info_post(keyword: str, api_key: str, info_cat_id: str) -> dict | None:
     """고CPC 정보성 포스트 생성 (금융재테크·세금절세·보험·부동산주거).
     팩트 수집(Naver 뉴스·공공API) → Gemini Search Grounding → 글 생성."""
@@ -429,7 +535,29 @@ def generate_info_post(keyword: str, api_key: str, info_cat_id: str) -> dict | N
     feedback = ""       # 재생성 교정 피드백(직전 실패 사유 반영)
     for attempt in range(1, len(waits) + 2):
         try:
-            raw = _gen_text(api_key, user_msg + feedback, system, 8192, 0.8, use_search=True)
+            # 1~2차: Google Search Grounding 포함 텍스트 생성
+            # 3차 이상: 구조 위반/429→flash-lite 폴백 시 JSON 스키마(Structured Output)로 전환해 구조 보장
+            if attempt >= 3:
+                json_instruction = (
+                    "\n\n[JSON 출력 규칙]\n"
+                    "- 반드시 지정된 JSON 스키마로만 출력하라.\n"
+                    "- intro_paragraphs 4~5개 문단(반드시 '결론부터 말하면 ~입니다. 다만 ~' 포함, "
+                    "마지막 문단은 '~정리해보겠습니다.'로 종결, '저라면 ~하겠습니다' 1회 이상 포함).\n"
+                    "- sections는 정확히 5개(소제목 중 3개 이상은 '~까?/~나요?' 질문형), "
+                    "섹션 0에는 2열 요약표(구분|내용), 섹션 2에는 3열 계산표(구분|계산|결과)를 table_rows에 포함하고 source_line에 '출처: ...' 명시.\n"
+                    "- 본문 총 길이는 2,000자 이상, 모든 문장은 존댓말(~요/~습니다)."
+                )
+                json_data = _gen_json(
+                    api_key,
+                    user_msg + feedback + json_instruction,
+                    system,
+                    _INFO_JSON_SCHEMA,
+                    max_output_tokens=8192,
+                    temperature=0.75,
+                )
+                raw = _json_to_raw(json_data) if json_data else ""
+            else:
+                raw = _gen_text(api_key, user_msg + feedback, system, 8192, 0.8, use_search=True)
             if not raw:
                 logger.error(f"{cfg['name']}글 빈 응답 (시도 {attempt})")
                 continue

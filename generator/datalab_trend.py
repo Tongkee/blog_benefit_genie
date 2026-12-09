@@ -7,7 +7,9 @@ import json
 import logging
 import os
 import random
+import re
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -120,11 +122,74 @@ def _query_batch(
         return {}
 
 
+_PUBLIC_TREND_URLS = [
+    "https://trends.google.co.kr/trending/rss?geo=KR",
+    "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko",
+]
+_STOP_TOKENS = {
+    "신청", "방법", "조건", "기준", "정리", "추천", "비교", "가입", "해지",
+    "조회", "환급", "계산", "총정리", "혜택", "지원", "제도", "가이드", "2026", "2025",
+}
+
+
+def _fetch_public_trend_corpus() -> list[str]:
+    """API 키 없이 무료 RSS(Google Trends KR + Google News 경제)에서 실시간 제목 목록 수집."""
+    titles: list[str] = []
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; BenefitGenieBot/1.0)"}
+    for url in _PUBLIC_TREND_URLS:
+        try:
+            r = requests.get(url, headers=headers, timeout=8)
+            if r.status_code != 200 or not r.content:
+                continue
+            root = ET.fromstring(r.content)
+            for item in root.findall(".//item"):
+                t = (item.findtext("title") or "").strip()
+                if t:
+                    titles.append(t)
+                # Google Trends RSS 의 관련 뉴스 제목도 함께 포함
+                for news_t in item.findall(".//{https://trends.google.com/trending/rss}news_item_title"):
+                    if news_t.text and news_t.text.strip():
+                        titles.append(news_t.text.strip())
+        except Exception as e:
+            logger.debug(f"공개 트렌드 RSS 수집 실패({url}): {e}")
+    return titles
+
+
+def _score_keywords_with_public_trends(keywords: list[str]) -> dict[str, float]:
+    """후보 키워드의 핵심 토큰이 실시간 트렌드/경제 뉴스 제목에 등장하는 빈도로 0~100 점수화."""
+    corpus = _fetch_public_trend_corpus()
+    if not corpus:
+        return {}
+    blob = "\n".join(corpus).lower()
+    raw_hits: dict[str, float] = {}
+    for kw in keywords:
+        tokens = [
+            tok for tok in re.findall(r"[가-힣a-zA-Z0-9]{2,}", kw.lower())
+            if tok not in _STOP_TOKENS
+        ]
+        if not tokens:
+            raw_hits[kw] = 0.0
+            continue
+        score = 0.0
+        for tok in tokens:
+            cnt = blob.count(tok)
+            if cnt > 0:
+                # 긴 고유 명사(3글자 이상)일수록 가중치↑
+                weight = 1.5 if len(tok) >= 3 else 1.0
+                score += min(cnt, 10) * weight
+        raw_hits[kw] = score
+    max_val = max(raw_hits.values(), default=0.0)
+    if max_val <= 0:
+        return {}
+    return {kw: round((v / max_val) * 100.0, 2) for kw, v in raw_hits.items()}
+
+
 def get_keyword_trends(keywords: list[str]) -> dict[str, float]:
     """
-    키워드 목록의 트렌드 점수 반환 (30대 여성, 7일 평균).
-    캐시된 점수 우선 사용, 없는 키워드만 API 조회.
-    Returns: {keyword: score} — score 높을수록 검색량 많음 (0~100)
+    키워드 목록의 트렌드 점수 반환.
+    1순위: 네이버 데이터랩 API (NAVER_CLIENT_ID/SECRET 설정 시)
+    2순위: 무료 공개 트렌드 RSS (Google Trends KR + Google News 경제) 폴백
+    Returns: {keyword: score} — score 높을수록 검색/관심도 높음 (0~100)
     """
     if not keywords:
         return {}
@@ -133,8 +198,16 @@ def get_keyword_trends(keywords: list[str]) -> dict[str, float]:
     client_id = os.getenv("NAVER_CLIENT_ID", "")
     client_secret = os.getenv("NAVER_CLIENT_SECRET", "")
     if not client_id or not client_secret:
-        logger.debug("NAVER_CLIENT_ID/SECRET 미설정 — 데이터랩 스킵")
-        return {}
+        cache = _load_cache()
+        uncached = [kw for kw in keywords if kw not in cache]
+        if uncached:
+            pub_scores = _score_keywords_with_public_trends(keywords)
+            if pub_scores:
+                _save_cache(pub_scores)
+                cache.update(pub_scores)
+                top3 = sorted(pub_scores.items(), key=lambda x: -x[1])[:3]
+                logger.info(f"[공개 트렌드 RSS] 가중치 산출 완료 (TOP3: {top3})")
+        return {kw: cache.get(kw, 0.0) for kw in keywords}
 
     cache = _load_cache()
     uncached = [kw for kw in keywords if kw not in cache]

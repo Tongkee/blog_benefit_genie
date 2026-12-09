@@ -244,6 +244,52 @@ def _gen_text(
     return ""
 
 
+def _gen_json(
+    api_key: str,
+    contents: str,
+    system_instruction: str,
+    response_schema: dict,
+    max_output_tokens: int = 8192,
+    temperature: float = 0.7,
+) -> dict | None:
+    """Gemini Structured Output(JSON 스키마 강제) + 3단계 모델 폴백.
+    Tool(GoogleSearch)과 response_mime_type='application/json' 동시 사용은 API 미지원이므로
+    사전 수집된 팩트 블록/고시값 DB를 contents에 주입해 호출한다."""
+    import json as _json
+
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+    last_err: Exception | None = None
+    for i, model in enumerate(_GEMINI_MODELS):
+        try:
+            config_kwargs: dict = dict(
+                system_instruction=system_instruction,
+                max_output_tokens=max_output_tokens,
+                temperature=temperature,
+                response_mime_type="application/json",
+                response_schema=response_schema,
+            )
+            if "pro" not in model:
+                config_kwargs["thinking_config"] = gtypes.ThinkingConfig(thinking_budget=0)
+            resp = client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=gtypes.GenerateContentConfig(**config_kwargs),
+            )
+            text = (resp.text or "").strip()
+            if text:
+                parsed_json = _json.loads(text)
+                if isinstance(parsed_json, dict):
+                    logger.info(f"[JSON 스키마] {model} 구조화 출력 성공")
+                    return parsed_json
+            last_err = RuntimeError(f"{model} 빈 JSON 응답")
+        except Exception as e:
+            last_err = e
+            logger.warning(f"[JSON 스키마] {model} 실패 → 다음 모델: {str(e)[:100]}")
+    if last_err:
+        raise last_err
+    return None
+
+
 def _format_text_table(table_str: str) -> str:
     """파이프 구분 표 문자열 → 블로그에 보이기 좋은 텍스트 표"""
     rows = [r.strip() for r in table_str.strip().split("\n") if r.strip()]

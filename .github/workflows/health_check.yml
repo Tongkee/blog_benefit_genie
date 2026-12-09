@@ -1,0 +1,33 @@
+name: 주간 헬스체크 (쿠키·셀렉터·Gemini 진단)
+
+on:
+  schedule:
+    - cron: "30 23 * * 0,3"   # KST 월·목 08:30 (발행 전 조기 경보)
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: Playwright Chromium 설치
+        run: playwright install chromium --with-deps
+
+      - name: 헬스체크 실행
+        env:
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_BLOG_ID: ${{ secrets.NAVER_BLOG_ID }}
+          NAVER_COOKIES: ${{ secrets.NAVER_COOKIES }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python scripts/health_check.py

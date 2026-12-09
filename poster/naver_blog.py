@@ -11,6 +11,7 @@ SE3/SE4 에디터 기반 — 쿠키 세션 재사용으로 로그인 최소화
 """
 import asyncio
 import base64
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import os
@@ -3837,7 +3838,177 @@ async def _select_category(page: Page, category_name: str) -> bool:
         return False
 
 
-async def _publish(page: Page, tags: list[str] | None = None, draft: bool = False, category: str = "") -> str | None:
+_KST = timezone(timedelta(hours=9))
+
+
+def _get_last_naver_publish_dt(blog_id: str) -> datetime | None:
+    """data/qc_log.jsonl 에서 해당 블로그의 가장 최근 실발행 시각(KST)을 조회."""
+    qc_path = os.path.join(ROOT, "data", "qc_log.jsonl")
+    if not os.path.exists(qc_path):
+        return None
+    target_ch = f"naver_{blog_id}"
+    last_dt: datetime | None = None
+    try:
+        with open(qc_path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except Exception:
+                    continue
+                if row.get("channel") != target_ch:
+                    continue
+                ts_str = row.get("ts") or ""
+                if not ts_str:
+                    continue
+                dt = datetime.fromisoformat(ts_str)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=_KST)
+                if last_dt is None or dt > last_dt:
+                    last_dt = dt
+    except Exception as e:
+        logger.debug(f"최근 발행 시각 조회 실패(무시): {e}")
+    return last_dt
+
+
+def _round_up_10min(dt: datetime) -> datetime:
+    """네이버 예약발행은 10분 단위(00,10,20,30,40,50) — 올림 정규화."""
+    dt = dt.replace(second=0, microsecond=0)
+    rem = dt.minute % 10
+    if rem != 0:
+        dt = dt + timedelta(minutes=(10 - rem))
+    return dt
+
+
+def _resolve_publish_schedule(blog_id: str, schedule_at: str = "") -> datetime | None:
+    """
+    보호조치 방지 60분 발행 쿨다운 가드 + 스마트/수동 예약발행 시각(KST) 결정.
+    - SCHEDULE_AT (또는 schedule_at 인자): 'YYYY-MM-DD HH:MM' 수동 지정
+    - MIN_PUBLISH_INTERVAL_MIN (기본 60분): 최근 발행 후 미경과 시 자동으로 쿨다운 이후 예약발행 전환
+      (IGNORE_COOLDOWN=true 면 비활성)
+    - SMART_SCHEDULE=true: 새벽(00:00~07:59 KST) 실행 시 당일 09:10 KST 황금시간대로 예약
+    Returns: 예약할 KST datetime 또는 즉시발행(None)
+    """
+    now = datetime.now(_KST)
+    min_allowed = _round_up_10min(now + timedelta(minutes=20))
+    chosen: datetime | None = None
+
+    # 1) 명시적 예약 시각
+    sched_raw = (schedule_at or os.environ.get("SCHEDULE_AT") or "").strip()
+    if sched_raw:
+        try:
+            dt = datetime.strptime(sched_raw, "%Y-%m-%d %H:%M").replace(tzinfo=_KST)
+            chosen = max(_round_up_10min(dt), min_allowed)
+            logger.info(f"[예약발행] 수동 지정 시각: {chosen.strftime('%Y-%m-%d %H:%M KST')}")
+        except Exception as e:
+            logger.warning(f"SCHEDULE_AT 파싱 실패({sched_raw!r}) — 무시: {e}")
+
+    # 2) 60분 발행 간격 쿨다운 가드 (계정 보호조치 예방)
+    if (os.environ.get("IGNORE_COOLDOWN") or "").lower() != "true":
+        min_gap = int(os.environ.get("MIN_PUBLISH_INTERVAL_MIN") or 60)
+        if min_gap > 0:
+            last_dt = _get_last_naver_publish_dt(blog_id)
+            if last_dt:
+                elapsed_min = (now - last_dt).total_seconds() / 60.0
+                if 0 <= elapsed_min < min_gap:
+                    cooldown_dt = _round_up_10min(last_dt + timedelta(minutes=min_gap + 5))
+                    cooldown_dt = max(cooldown_dt, min_allowed)
+                    logger.info(
+                        f"[쿨다운 가드] 최근 발행({last_dt.strftime('%H:%M KST')}) 후 "
+                        f"{elapsed_min:.0f}분 경과 (<{min_gap}분) → "
+                        f"{cooldown_dt.strftime('%Y-%m-%d %H:%M KST')} 예약발행으로 전환"
+                    )
+                    chosen = max(chosen, cooldown_dt) if chosen else cooldown_dt
+
+    # 3) 스마트 스케줄링 (새벽 지연 실행 → 09:10 황금 시간대 예약)
+    if (os.environ.get("SMART_SCHEDULE") or "").lower() == "true":
+        if 0 <= now.hour < 8:
+            morning_dt = now.replace(hour=9, minute=10, second=0, microsecond=0)
+            morning_dt = max(morning_dt, min_allowed)
+            logger.info(
+                f"[스마트 예약] 새벽 실행({now.strftime('%H:%M KST')}) → "
+                f"황금시간대 {morning_dt.strftime('%Y-%m-%d %H:%M KST')} 예약"
+            )
+            chosen = max(chosen, morning_dt) if chosen else morning_dt
+
+    return chosen
+
+
+async def _apply_schedule_in_panel(page: Page, target, schedule_dt: datetime) -> bool:
+    """네이버 SE ONE 발행 설정 패널에서 '예약' 선택 및 날짜·시·분 설정. 실패 시 False(즉시발행 폴백)."""
+    date_dot = schedule_dt.strftime("%Y.%m.%d")
+    hour_str = f"{schedule_dt.hour:02d}"
+    min_str = f"{schedule_dt.minute:02d}"
+
+    for t in [page, target]:
+        try:
+            # 1) '예약' 라디오/버튼 클릭
+            clicked_reserve = await t.evaluate("""
+                () => {
+                    const labels = [...document.querySelectorAll('label, button, span')];
+                    const el = labels.find(e => e.textContent && e.textContent.trim() === '예약');
+                    if (el) { el.click(); return 'label:' + el.tagName; }
+                    const inp = document.querySelector("input[type='radio'][value='pre'], input[id*='reserve'], input[name*='time'][value*='pre']");
+                    if (inp) { inp.click(); return 'input:' + (inp.id || inp.value); }
+                    return null;
+                }
+            """)
+            if not clicked_reserve:
+                continue
+            await _delay(600, 1000)
+
+            # 2) 날짜 입력(가능한 경우) + 시/분 select 설정
+            set_res = await t.evaluate(
+                """([dateDot, hourStr, minStr]) => {
+                    const out = {date: false, hour: false, minute: false};
+                    // 날짜 input
+                    const dateInp = document.querySelector("input[class*='date'], input[readonly][value*='.']");
+                    if (dateInp && dateInp.value !== dateDot) {
+                        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                        setter.call(dateInp, dateDot);
+                        dateInp.dispatchEvent(new Event('input', {bubbles: true}));
+                        dateInp.dispatchEvent(new Event('change', {bubbles: true}));
+                        out.date = true;
+                    } else if (dateInp) {
+                        out.date = true;
+                    }
+                    // 시 / 분 select
+                    const selects = [...document.querySelectorAll('select')].filter(s => s.offsetParent !== null);
+                    for (const sel of selects) {
+                        const opts = [...sel.options].map(o => o.value);
+                        if (!out.hour && opts.includes(hourStr) && opts.length >= 20) {
+                            sel.value = hourStr;
+                            sel.dispatchEvent(new Event('change', {bubbles: true}));
+                            out.hour = true;
+                        } else if (!out.minute && opts.includes(minStr) && opts.length <= 12) {
+                            sel.value = minStr;
+                            sel.dispatchEvent(new Event('change', {bubbles: true}));
+                            out.minute = true;
+                        }
+                    }
+                    return out;
+                }""",
+                [date_dot, hour_str, min_str],
+            )
+            logger.info(f"[예약발행] UI 설정 ({clicked_reserve}): {date_dot} {hour_str}:{min_str} -> {set_res}")
+            if set_res.get("hour") and set_res.get("minute"):
+                await _delay(400, 700)
+                return True
+        except Exception as e:
+            logger.warning(f"예약발행 UI 설정 실패: {e.__class__.__name__}")
+    logger.warning("[예약발행] 패널 예약 UI를 찾지 못함 — 즉시발행으로 안전 폴백")
+    return False
+
+
+async def _publish(
+    page: Page,
+    tags: list[str] | None = None,
+    draft: bool = False,
+    category: str = "",
+    schedule_dt: datetime | None = None,
+) -> str | None:
     """
     SE ONE 에디터 발행 흐름:
     1. 도움말 패널 닫기
@@ -3939,6 +4110,11 @@ async def _publish(page: Page, tags: list[str] | None = None, draft: bool = Fals
         if not tag_input_found:
             logger.warning("발행 설정 패널 태그 입력창 없음 — 태그 생략")
 
+    # 2.5단계: 예약발행 시각 설정 (쿨다운/스마트예약/수동예약 시)
+    is_scheduled = False
+    if schedule_dt is not None:
+        is_scheduled = await _apply_schedule_in_panel(page, target, schedule_dt)
+
     # 3단계: 설정 패널 하단 '✓ 발행' 클릭
     confirmed = False
     for t in [page, target]:
@@ -4003,6 +4179,11 @@ async def _publish(page: Page, tags: list[str] | None = None, draft: bool = Fals
         logger.info(f"발행 성공 — 포스트 URL: {normalized}")
         return normalized
 
+    if is_scheduled and "Redirect=Write" not in final_url and "PostWriteForm" not in final_url:
+        sched_tag = f"SCHEDULED:{schedule_dt.strftime('%Y-%m-%d %H:%M')}"
+        logger.info(f"예약발행 성공 — {sched_tag} (URL: {final_url})")
+        return sched_tag
+
     logger.error(f"발행 최종 실패 — URL: {final_url}")
     await _screenshot(page, "publish_failed_final")
     return None
@@ -4032,6 +4213,7 @@ async def _post(
     style_line_markers: bool = False,
     body_font: str = "",
     body_font_size: str = "",
+    schedule_at: str = "",
 ) -> dict | None:
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(
@@ -4431,8 +4613,11 @@ async def _post(
         # 발행 전 휴먼 제스처 시뮬레이션
         await _simulate_human_review(write_page)
 
-        # 발행 (draft=True 면 임시저장만)
-        post_url = await _publish(write_page, tags=tags, draft=draft, category=category)
+        # 발행 (draft=True 면 임시저장만, 실발행 시 60분 쿨다운/스마트예약 자동 반영)
+        sched_dt = None if draft else _resolve_publish_schedule(blog_id, schedule_at=schedule_at)
+        post_url = await _publish(
+            write_page, tags=tags, draft=draft, category=category, schedule_dt=sched_dt
+        )
         await _save_cookies(ctx)
         await browser.close()
 
@@ -4471,6 +4656,7 @@ def post_to_naver_blog(
     style_line_markers: bool = False,
     body_font: str = "",
     body_font_size: str = "",
+    schedule_at: str = "",
 ) -> dict | None:
     # ★전체 데드라인(2026-07-31): 에디터가 응답을 멈추면 여기서 끊는다.
     # 07-30 실사고 — 본문 클릭 뒤 4시간 7분 무응답으로 GH 기본 360분을 통째로 태웠고,
@@ -4508,6 +4694,7 @@ def post_to_naver_blog(
                 style_line_markers=style_line_markers,
                 body_font=body_font,
                 body_font_size=body_font_size,
+                schedule_at=schedule_at,
             ),
             timeout=_timeout,
         )
