@@ -425,6 +425,7 @@ def generate_info_post(keyword: str, api_key: str, info_cat_id: str) -> dict | N
 
     waits = [15, 40, 90]
     best_short = None   # (body_len, parsed) — 길이 외 게이트 전부 통과한 최선 후보(폴백용)
+    best_nomad = None   # (issue_cnt, -body_len, parsed, issues) — 안전게이트 통과·노매새드만 경미 위반(429 flash-lite 폴백용)
     feedback = ""       # 재생성 교정 피드백(직전 실패 사유 반영)
     for attempt in range(1, len(waits) + 2):
         try:
@@ -471,6 +472,27 @@ def generate_info_post(keyword: str, api_key: str, info_cat_id: str) -> dict | N
                 len(parsed.get("table_strs") or []),
                 require_numbers=False)  # 2026-07-29 사용자 지시: info 소제목 번호 폐기
             if nomad_issues:
+                # 429→flash-lite 폴백 시 경미한 문구/형식 위반(<=2건)으로 발행이 통째로 누락되는 것 방지:
+                # 무근거·반말·종료제도 등 안전 게이트를 모두 통과하고 본문 1500자 이상인 최선 후보만 보관.
+                if len(nomad_issues) <= 2 and body_len >= 1500:
+                    _safe = (
+                        not _UNSOURCED_RE.search(parsed.get("body", ""))
+                        and not banmal_gate(parsed.get("body", ""), parsed.get("faq_str", ""),
+                                            parsed.get("summary_text", ""))
+                    )
+                    if _safe:
+                        try:
+                            from generator.official_facts import terminated_mentions
+                            _b = " ".join([parsed.get("title", ""), parsed.get("body", ""),
+                                           parsed.get("summary_text", "")] + list(parsed.get("subheadings", [])))
+                            if terminated_mentions(_b):
+                                _safe = False
+                        except Exception:
+                            pass
+                    if _safe:
+                        cand = (len(nomad_issues), -body_len, parsed, list(nomad_issues))
+                        if best_nomad is None or (cand[0], cand[1]) < (best_nomad[0], best_nomad[1]):
+                            best_nomad = cand
                 feedback = ("\n\n⚠️직전 초안이 구조 스펙을 어겼다. 아래 항목을 전부 고쳐 전체 글을 다시 출력하라:\n- "
                             + "\n- ".join(nomad_issues))
                 if any("저라면" in issue for issue in nomad_issues):
@@ -565,4 +587,13 @@ def generate_info_post(keyword: str, api_key: str, info_cat_id: str) -> dict | N
         best_short[1]["intro_hook"] = hook_id
         record_intro_hook("info:" + info_cat_id, hook_id)
         return best_short[1]
+    if best_nomad:
+        n_cnt, neg_len, cand_parsed, cand_issues = best_nomad
+        logger.warning(
+            f"{cfg['name']}글 노매새드 경미 위반 {n_cnt}건({cand_issues[0]!r})이나 "
+            f"안전게이트 통과 {-neg_len}자 — 폴백 발행(무료한도 429 누락 방지)"
+        )
+        cand_parsed["intro_hook"] = hook_id
+        record_intro_hook("info:" + info_cat_id, hook_id)
+        return cand_parsed
     return None

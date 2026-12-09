@@ -84,22 +84,34 @@ def _prompt() -> str:
 
 
 def generate() -> str | None:
-    try:
-        from google import genai
-        from google.genai import types as gtypes
-        client = genai.Client(api_key=GOOGLE_API_KEY)
-        resp = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=_prompt(),
-            config=gtypes.GenerateContentConfig(
-                tools=[gtypes.Tool(google_search=gtypes.GoogleSearch())],
-                temperature=0.4,
-            ),
-        )
-        return (getattr(resp, "text", "") or "").strip() or None
-    except Exception as e:
-        logger.error(f"제안 생성 실패: {e}")
-        return None
+    from google import genai
+    from google.genai import types as gtypes
+
+    client = genai.Client(api_key=GOOGLE_API_KEY, http_options={"api_version": "v1beta"})
+    prompt = _prompt()
+    models = ("gemini-2.5-flash", "gemini-3.8-flash", "gemini-2.5-flash-lite")
+    last_err: Exception | None = None
+    for i, model in enumerate(models):
+        try:
+            resp = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=gtypes.GenerateContentConfig(
+                    tools=[gtypes.Tool(google_search=gtypes.GoogleSearch())],
+                    temperature=0.4,
+                ),
+            )
+            text = (getattr(resp, "text", "") or "").strip()
+            if text:
+                if i > 0:
+                    logger.info(f"[폴백모델] {model} 로 제안 생성 성공")
+                return text
+            logger.warning(f"{model} 빈 응답 → 다음 모델")
+        except Exception as e:
+            last_err = e
+            logger.warning(f"{model} 제안 생성 실패 → 다음 모델: {str(e)[:120]}")
+    logger.error(f"제안 생성 실패(모든 모델 소진): {last_err}")
+    return None
 
 
 def main():
