@@ -1,5 +1,46 @@
 [
   {
+    "date": "2026-12-10",
+    "timestamp": "2026-12-10T03:06:04.563934+09:00",
+    "run_slot": "13",
+    "keyword": "의료비 세액공제 한도",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 의료비 세액공제 | 최대 15% 환급 조건",
+    "tags": [
+      "의료비세액공제",
+      "연말정산의료비",
+      "의료비공제한도",
+      "연말정산환급",
+      "세액공제계산",
+      "13월의월급",
+      "절세팁"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224510613244",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "총급여의 3%를 초과해 지출한 의료비는 15% 세액공제를 받을 수 있으며 일반 의료비의 연간 법정 한도는 700만원이다.",
+    "claim_numbers": [
+      {
+        "value": "3%",
+        "source": "소득세법 제59조의4, 2026년 기준"
+      },
+      {
+        "value": "15%",
+        "source": "소득세법 제59조의4, 2026년 기준"
+      },
+      {
+        "value": "700만원",
+        "source": "소득세법 제59조의4, 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-08",
     "timestamp": "2026-12-08T04:04:26.629520+09:00",
     "run_slot": "15",
