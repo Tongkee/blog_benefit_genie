@@ -443,3 +443,4 @@
 {"ts": "2026-12-09T21:39:39+09:00", "channel": "naver_benefit_genie", "id": "224510368528", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 1693, "cliche": 0, "img": 3, "table": 0, "mode": "live"}}
 {"ts": "2026-12-10T03:05:59+09:00", "channel": "naver_benefit_genie", "id": "224510613244", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 3185, "cliche": 0, "img": 3, "table": 2, "mode": "live"}}
 {"ts": "2026-12-10T05:38:45+09:00", "channel": "naver_benefit_genie", "id": "224510653424", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 3088, "cliche": 3, "img": 3, "table": 2, "mode": "live"}}
+{"ts": "2026-12-10T08:41:32+09:00", "channel": "naver_benefit_genie", "id": "224510744133", "verdict": "OK", "healed": false, "issues": [], "metrics": {"chars": 3305, "cliche": 2, "img": 3, "table": 2, "mode": "live"}}
