@@ -73,6 +73,8 @@ jobs:
           NAVER_BLOG_ID:  ${{ secrets.NAVER_BLOG_ID }}
           NAVER_COOKIES:  ${{ secrets.NAVER_COOKIES }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          CF_ACCOUNT_ID:  ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN:   ${{ secrets.CF_API_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FORCE_POST:     ${{ github.event.inputs.force_post || 'false' }}
           DRAFT:          ${{ github.event.inputs.draft || 'false' }}

@@ -96,6 +96,8 @@ jobs:
           NAVER_BLOG_ID:  ${{ secrets.NAVER_BLOG_ID }}
           NAVER_COOKIES:  ${{ secrets.NAVER_COOKIES }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          CF_ACCOUNT_ID:       ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN:        ${{ secrets.CF_API_TOKEN }}
           NAVER_CLIENT_ID:     ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           FSS_API_KEY:         ${{ secrets.FSS_API_KEY }}

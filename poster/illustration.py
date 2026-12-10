@@ -171,28 +171,78 @@ def _render_svg_editorial_card(keyword: str, category: str, width: int = 1080) -
         return None
 
 
+def _generate_cloudflare_flux(prompt: str, width: int = 1080) -> str | None:
+    """Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell, 무료 일 10,000 Neurons)로 일러스트 PNG 생성."""
+    acc = os.getenv("CF_ACCOUNT_ID", "").strip()
+    tok = os.getenv("CF_API_TOKEN", "").strip()
+    if not acc or not tok:
+        return None
+    try:
+        import base64
+        import requests
+        from PIL import Image as PILImage, ImageOps
+
+        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+        resp = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+            json={"prompt": prompt, "steps": 4},
+            timeout=45,
+        )
+        if resp.status_code != 200:
+            logger.warning(f"Cloudflare Flux 실패 (HTTP {resp.status_code}): {resp.text[:120]}")
+            return None
+        b64 = (resp.json().get("result") or {}).get("image")
+        if not b64:
+            logger.warning("Cloudflare Flux 응답에 image 필드 없음")
+            return None
+        img = PILImage.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+        h = round(width * 9 / 16)
+        # 원본 비율(1:1 등) 찌그러짐 없이 16:9 센터 크롭 + 고품질 리사이즈
+        img = ImageOps.fit(img, (width, h), method=PILImage.LANCZOS)
+        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
+        img.save(tmp.name, "PNG")
+        tmp.close()
+        logger.info(f"에디토리얼 AI 일러스트 생성(Cloudflare Flux) → {tmp.name}")
+        return tmp.name
+    except Exception as e:
+        logger.warning(f"Cloudflare Flux 일러스트 실패: {e}")
+        return None
+
+
 def generate_editorial_illustration(
     keyword: str, category: str = "금융재테크", api_key: str = "",
     width: int = 1080,
 ) -> str | None:
     """주제 맞춤 플랫 벡터 일러스트 PNG 생성 → 임시파일 경로.
-    1순위: Gemini 최신 이미지 모델(generate_content + IMAGE 모달리티)
-    2순위: 무료 티어 429 등 실패 시 Playwright HTML+SVG 에디토리얼 카드 폴백."""
+    1순위: Cloudflare Workers AI (flux-1-schnell, 무료)
+    2순위: Gemini 최신 이미지 모델(generate_content + IMAGE 모달리티)
+    3순위: Playwright HTML+SVG 에디토리얼 카드 폴백."""
     api_key = api_key or os.getenv("GOOGLE_API_KEY", "")
+    scene = _scene_for(keyword, category, api_key) if api_key else (
+        "Scene: friendly Korean young adult with simple symbolic objects representing the topic, warm mood."
+    )
+    full_prompt = f"{_STYLE} {scene}"
+
+    # 1순위: Cloudflare Workers AI (무료 Flux)
+    cf_path = _generate_cloudflare_flux(full_prompt, width=width)
+    if cf_path:
+        return cf_path
+
+    # 2순위: Gemini 최신 이미지 모델
     if api_key:
         try:
             from google import genai
             from google.genai import types as gtypes
-            from PIL import Image as PILImage
+            from PIL import Image as PILImage, ImageOps
 
-            scene = _scene_for(keyword, category, api_key)
             client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
             img_bytes = None
             for model in _IMAGE_MODELS:
                 try:
                     resp = client.models.generate_content(
                         model=model,
-                        contents=f"{_STYLE} {scene}",
+                        contents=full_prompt,
                         config=gtypes.GenerateContentConfig(response_modalities=["IMAGE"]),
                     )
                     for cand in (getattr(resp, "candidates", None) or []):
@@ -212,7 +262,7 @@ def generate_editorial_illustration(
             if img_bytes:
                 img = PILImage.open(io.BytesIO(img_bytes)).convert("RGB")
                 h = round(width * 9 / 16)
-                img = img.resize((width, h), PILImage.LANCZOS)
+                img = ImageOps.fit(img, (width, h), method=PILImage.LANCZOS)
                 tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
                 img.save(tmp.name, "PNG")
                 tmp.close()
