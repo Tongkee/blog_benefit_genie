@@ -225,7 +225,8 @@ def run():
             concept_lines = [l for l in post.get("summary_text", "").splitlines() if l.strip()]
             concept_path = create_concept_infographic(concept_lines, category="정부지원혜택")
             post["body"], placed_i, placed_c, sub_i, sub_c = arrange_body_image_markers(
-                post["body"], bool(illust_path), bool(concept_path))
+                post["body"], bool(illust_path), bool(concept_path),
+                subheadings=post.get("subheadings"))
             if placed_i:
                 images.append({"local_path": illust_path, "url": "",
                                "alt_text": f"{keyword} 관련 이미지", "label": "",

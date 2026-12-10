@@ -4479,6 +4479,7 @@ async def _post(
 
         images_inserted = 0
         MAX_IMG = 7
+        used_insert_before: set[str] = set()
         if images and marker_positions:
             anchors = _compute_image_text_anchors(body)
             following_anchors = _compute_image_following_anchors(body)
@@ -4501,6 +4502,13 @@ async def _post(
                 # 최상단)와 다음 줄이 플레이스홀더·URL인 경우만 기존 경로 유지.
                 if not insert_before_sub and _a:
                     insert_before_sub = (following_anchors.get(img_idx) or "").strip()
+                # ★동일 소제목 중복 삽입 차단(2026-12-10): 같은 소제목 앞에 이미지 2장이 연달아 붙는 현상 방지
+                if insert_before_sub:
+                    _norm_sub = re.sub(r"\s+", " ", insert_before_sub).strip()
+                    if _norm_sub in used_insert_before:
+                        logger.warning(f"이미지 {img_idx+1}번 삽입 대상 소제목 중복({_norm_sub[:25]!r}) — 겹침 방지로 건너뜀")
+                        continue
+                    used_insert_before.add(_norm_sub)
                 if not insert_before_sub:
                     if _a and _a in table_anchor_set:
                         logger.warning(f"이미지 {img_idx+1}번 앵커가 표 앵커와 동일 — 표 안 삽입 방지로 건너뜀")
