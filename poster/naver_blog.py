@@ -469,8 +469,18 @@ async def _type_in_editor(page: Page, text: str):
                 # 불가하므로 강조 3개보다 오타 0을 택함 — 강조는 소제목·표·차트·불릿이 담당.
                 if "[[" in stripped_line:
                     stripped_line = _EMPHASIS_RE.sub(r"\1", stripped_line)
+                is_url_line = stripped_line.startswith(("http://", "https://"))
+                before_cards = 0
+                if is_url_line:
+                    try:
+                        _tgt_pre = await _get_editor_frame(page)
+                        before_cards = await _tgt_pre.locator(".se-oglink").count()
+                    except Exception:
+                        before_cards = 0
+                    await page.keyboard.insert_text(stripped_line)
+                    await _delay(200, 350)
                 # **bold** 파싱: **텍스트** → Ctrl+B 토글
-                if "**" in stripped_line:
+                elif "**" in stripped_line:
                     parts = re.split(r"(\*\*[^*]+\*\*)", stripped_line)
                     for part in parts:
                         if part.startswith("**") and part.endswith("**"):
@@ -486,37 +496,36 @@ async def _type_in_editor(page: Page, text: str):
                 # ★한글 마지막 음절의 IME 조합이 확정되기 전에 Enter/문단전환이 실행되면 끝
                 # 글자가 유실된다('합니다'→'합니', DIVO 실발행 224337110930). 타이핑 직후
                 # End로 조합을 확정시키고 짧게 대기해 이후 Enter가 온전한 글자 뒤에 오게 한다.
-                if stripped_line and not stripped_line.startswith(("http://", "https://")):
+                if stripped_line and not is_url_line:
                     await page.keyboard.press("End")
                     await _delay(60, 110)
 
-                # URL 감지 시 네이버 에디터가 링크 카드로 렌더링하도록 3~4초간 대기
-                if stripped_line.startswith("http://") or stripped_line.startswith("https://"):
+                # URL 감지 시 네이버 에디터가 링크 카드로 렌더링하도록 3.5~4.5초간 대기
+                if is_url_line:
                     logger.info(f"URL 감지 → 링크 카드 생성 대기: {stripped_line[:40]}...")
                     await page.keyboard.press("Enter")
                     await _delay(3500, 4500)
-                    # 링크 카드 생성 후 남아있는 '생 URL 텍스트 단락'만 제거(카드는 유지).
-                    # 카드(.se-oglink)는 도메인만 표시하므로, 전체 URL과 일치하는 텍스트 단락만 안전히 삭제.
+                    # ★2026-12-10 수정: .se-oglink 카드가 '실제로 증가'했을 때만 생 URL 단락 삭제.
+                    # 카드 생성 실패 시 생 URL까지 지워버려 '함께 보면 좋은 글' 아래가 비어있던 버그 방지.
                     try:
                         _tgt = await _get_editor_frame(page)
-                        _url_p = _tgt.locator(
-                            f".se-text-paragraph:has-text('{stripped_line}')"
-                        ).first
-                        if await _url_p.count():
-                            # ★단락이 '정확히 URL만'일 때만 삭제 — has-text는 다른 텍스트와
-                            # 병합된 단락도 잡아서 앞 텍스트까지 날린 실사고 방지(2026-07-29:
-                            # '함께 보면 좋은 글' 제목이 매 발행 소실되던 근본 원인).
-                            _pt = (await _url_p.inner_text()).strip()
-                            if _pt == stripped_line:
-                                await _url_p.click(click_count=3)   # 단락 전체 선택
-                                await _delay(120, 220)
-                                await page.keyboard.press("Delete")
-                                # ※Backspace(빈 줄 정리) 금지 — 직전 단락과 병합돼 이후
-                                # 타이핑이 그 단락에 붙고, 다음 URL 제거 때 통째로 삭제됐다.
-                                await _delay(150, 300)
-                                logger.info("생 URL 텍스트 단락 제거 완료 (링크 카드만 유지)")
-                            else:
-                                logger.info(f"생 URL 단락에 다른 텍스트 병합됨({_pt[:16]!r}) — 삭제 스킵")
+                        after_cards = await _tgt.locator(".se-oglink").count()
+                        if after_cards > before_cards:
+                            _url_p = _tgt.locator(
+                                f".se-text-paragraph:has-text('{stripped_line}')"
+                            ).first
+                            if await _url_p.count():
+                                _pt = (await _url_p.inner_text()).strip()
+                                if _pt == stripped_line:
+                                    await _url_p.click(click_count=3)   # 단락 전체 선택
+                                    await _delay(120, 220)
+                                    await page.keyboard.press("Delete")
+                                    await _delay(150, 300)
+                                    logger.info(f"생 URL 텍스트 단락 제거 완료 (링크 카드 {before_cards}→{after_cards}개 유지)")
+                                else:
+                                    logger.info(f"생 URL 단락에 다른 텍스트 병합됨({_pt[:16]!r}) — 삭제 스킵")
+                        else:
+                            logger.warning(f"링크 카드 미생성(카드 {before_cards}→{after_cards}개) — 생 URL 텍스트 유지")
                     except Exception as _e:
                         logger.info(f"생 URL 텍스트 제거 스킵: {_e.__class__.__name__}")
                     if is_centered:
