@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-11",
+    "timestamp": "2026-12-11T04:47:49.607633+09:00",
+    "run_slot": "13",
+    "keyword": "주택청약 소득공제 조건",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "주택청약 소득공제 | 최대 120만원 돌려받는 조건",
+    "tags": [
+      "주택청약",
+      "소득공제",
+      "연말정산",
+      "절세팁",
+      "환급금",
+      "무주택세대주",
+      "2026세법"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224511924739",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "총급여 7000만원 이하의 무주택 세대주인 근로소득자는 주택청약종합저축 연간 납입액 300만원 한도 내에서 40%인 최대 120만원의 소득공제를 받는다.",
+    "claim_numbers": [
+      {
+        "value": "7000만원",
+        "source": "국세청 홈택스, 2026년 기준"
+      },
+      {
+        "value": "300만원",
+        "source": "국세청 홈택스, 2026년 기준"
+      },
+      {
+        "value": "40%",
+        "source": "국세청 홈택스, 2026년 기준"
+      },
+      {
+        "value": "120만원",
+        "source": "국세청 홈택스, 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-10",
     "timestamp": "2026-12-10T03:06:04.563934+09:00",
     "run_slot": "13",
