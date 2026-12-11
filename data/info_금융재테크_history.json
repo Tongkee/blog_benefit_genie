@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-11",
+    "timestamp": "2026-12-11T10:39:10.979507+09:00",
+    "run_slot": "17",
+    "keyword": "연금저축 세액공제 한도",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 연금저축 세액공제 한도 | 최대 148만원 받는 조건 총정리",
+    "tags": [
+      "연금저축",
+      "세액공제",
+      "연말정산",
+      "IRP",
+      "절세",
+      "재테크",
+      "2026연말정산"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224512163646",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "연금저축과 IRP를 함께 활용하여 총 900만원을 납입하면 최대 148.5만원의 세액공제를 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "148.5만원",
+        "source": null
+      },
+      {
+        "value": "600만원",
+        "source": null
+      },
+      {
+        "value": "300만원",
+        "source": null
+      },
+      {
+        "value": "900만원",
+        "source": null
+      },
+      {
+        "value": "16.5%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-10",
     "timestamp": "2026-12-10T08:41:33.500411+09:00",
     "run_slot": "17",
