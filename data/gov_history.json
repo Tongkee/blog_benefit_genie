@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-12",
+    "timestamp": "2026-12-12T00:07:24.352129+09:00",
+    "run_slot": "23",
+    "keyword": "에너지바우처 신청 대상 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "2026 에너지바우처 | 최대 70만원 받는 조건과 신청법",
+    "tags": [
+      "에너지바우처",
+      "에너지바우처신청",
+      "에너지바우처대상",
+      "난방비지원",
+      "복지로",
+      "정부지원금",
+      "2026에너지바우처"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224513025976",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "소득과 가구원 특성 요건을 충족하면 가구원 수에 따라 연간 최대 70만원대까지 에너지 비용을 차감받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "70만원",
+        "source": null
+      },
+      {
+        "value": "70만원대",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-10",
     "timestamp": "2026-12-10T23:32:47.014098+09:00",
     "run_slot": "23",
