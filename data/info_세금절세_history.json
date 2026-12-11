@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-12",
+    "timestamp": "2026-12-12T05:54:59.369781+09:00",
+    "run_slot": "13",
+    "keyword": "월세 세액공제 신청 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 월세 세액공제 | 최대 170만원 돌려받는 조건",
+    "tags": [
+      "월세세액공제",
+      "연말정산월세공제",
+      "월세환급",
+      "월세세액공제신청방법",
+      "2026연말정산",
+      "절세팁",
+      "홈택스경정청구"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224513155163",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "총급여 8,000만원 이하 무주택 세대주라면 연간 최대 170만원의 월세 세액공제 환급을 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "8,000만원",
+        "source": "국세청 홈택스, 2026년 기준 월세 세액공제 요건"
+      },
+      {
+        "value": "170만원",
+        "source": "국세청 홈택스, 2026년 기준 월세 세액공제 요건"
+      },
+      {
+        "value": "4억원",
+        "source": null
+      },
+      {
+        "value": "1,000만원",
+        "source": "소득세법 제95조의2, 2026년 기준"
+      },
+      {
+        "value": "150만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-11",
     "timestamp": "2026-12-11T04:47:49.607633+09:00",
     "run_slot": "13",
