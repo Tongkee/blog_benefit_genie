@@ -276,14 +276,8 @@ def _is_real_post_url(url: str | None) -> bool:
 
 
 def _append_internal_links(body: str, history: list) -> tuple:
-    related = [h for h in history if h.get("status") == "posted" and h.get("post_url") and h.get("title")][:2]
-    if not related:
-        return body, []
-    links_text = "\n\n함께 보면 좋은 글\n"
-    for r in related:
-        links_text += f"\n[가운데] {r['post_url']}"
-    links_text += "\n"
-    return body + links_text, ["함께 보면 좋은 글"]
+    """사용자 요청(2026-12-11)으로 '함께 보면 좋은 글' 소제목·링크 비활성화."""
+    return body, []
 
 
 def run():

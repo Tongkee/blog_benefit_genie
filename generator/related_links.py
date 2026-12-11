@@ -60,11 +60,5 @@ def related_links(history: list, blog_category: str | None = None,
 def append_related(body: str, history: list, blog_category: str | None = None,
                    current_url: str | None = None, current_title: str | None = None,
                    limit: int = 3, blog_id: str | None = None) -> tuple:
-    """(body + '함께 보면 좋은 글' 블록, 추가소제목) — 기존 _append_internal_links 대체용."""
-    picked = related_links(history, blog_category, current_url, current_title, limit, blog_id=blog_id)
-    if not picked:
-        return body, []
-    txt = "\n\n함께 보면 좋은 글\n"
-    for r in picked:
-        txt += f"\n[가운데] {r['post_url']}"
-    return body + txt + "\n", ["함께 보면 좋은 글"]
+    """(body + '함께 보면 좋은 글' 블록, 추가소제목) — 사용자 요청(2026-12-11)으로 비활성화."""
+    return body, []
