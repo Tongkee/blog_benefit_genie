@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-12",
+    "timestamp": "2026-12-12T10:37:41.706294+09:00",
+    "run_slot": "17",
+    "keyword": "전세보증금 반환보증 가입",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 전세보증금 반환보증 | 126% 룰·수도권 7억 한도 조건 총정리",
+    "tags": [
+      "전세보증금반환보증",
+      "HUG보증보험",
+      "126룰",
+      "전세사기예방",
+      "2026부동산",
+      "신혼부부전세",
+      "주택도시보증공사"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224513303714",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 기준 HUG 전세보증금 반환보증은 수도권 7억원, 그 외 지역 5억원 이하의 보증금 한도와 공시가격의 126% 이내 주택만 가입할 수 있으며, 보증료율은 연 0.097%에서 0.211% 사이로 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "126%",
+        "source": "주택도시보증공사(HUG), 2026년 기준"
+      },
+      {
+        "value": "7억원",
+        "source": "주택도시보증공사(HUG)"
+      },
+      {
+        "value": "5억원",
+        "source": "주택도시보증공사(HUG)"
+      },
+      {
+        "value": "0.097%",
+        "source": "주택도시보증공사(HUG 보증료 산정 기준), 2026년 기준"
+      },
+      {
+        "value": "0.211%",
+        "source": "주택도시보증공사(HUG 보증료 산정 기준), 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-11",
     "timestamp": "2026-12-11T10:39:10.979507+09:00",
     "run_slot": "17",
