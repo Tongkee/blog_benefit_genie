@@ -456,6 +456,8 @@ async def _type_in_editor(page: Page, text: str):
                 continue  # --- / ─── 등 텍스트 구분선 패턴 → SE ONE 자동변환 방지
             is_centered = raw_stripped.startswith("[가운데]")
             stripped_line = raw_stripped[len("[가운데]"):].strip() if is_centered else raw_stripped
+            if "[소제목]" in stripped_line:
+                stripped_line = re.sub(r"\[소제목\]\s*", "", stripped_line).strip()
             if stripped_line:
                 char_delay = random.randint(12, 35)
                 if is_centered:

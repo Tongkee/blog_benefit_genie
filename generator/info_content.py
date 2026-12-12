@@ -428,9 +428,9 @@ def _json_to_raw(data: dict) -> str:
     for idx, sec in enumerate(sections):
         if not isinstance(sec, dict):
             continue
-        sub = str(sec.get("subheading") or "").strip()
+        sub = re.sub(r"^(?:\[소제목\]\s*|#{1,6}\s*)+", "", str(sec.get("subheading") or "")).strip()
         if sub:
-            parts.append(f"[구분선]\n[소제목] {sub}")
+            parts.append(f"[소제목] {sub}")
         for p in sec.get("paragraphs") or []:
             s = str(p).strip()
             if s:

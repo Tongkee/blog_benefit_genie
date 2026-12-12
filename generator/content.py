@@ -546,10 +546,14 @@ def _parse_response(raw: str) -> dict | None:
             body = re.sub(r"^[ \t]*(\d{1,2})\.[ \t]+", _arabic_to_circled, body, flags=re.MULTILINE)
             # [소제목] 마커 — 텍스트를 따로 수집(poster가 제목 스타일 적용)한 뒤
             # 마커를 [구분선]\n으로 교체 → poster가 소제목 앞에 가로 구분선 자동 삽입
+            # ★2026-12-12: '### [소제목] ...' / '[소제목] [소제목] ...' 중복·잔여 [소제목] 완전 제거
             result["subheadings"] = [
-                s.strip() for s in re.findall(r"^\[소제목\]\s*(.+)$", body, flags=re.MULTILINE) if s.strip()
+                re.sub(r"\[소제목\]\s*", "", s).strip()
+                for s in re.findall(r"^[ \t]*(?:\[소제목\]\s*)+(.+)$", body, flags=re.MULTILINE)
+                if re.sub(r"\[소제목\]\s*", "", s).strip()
             ]
-            body = re.sub(r"^\[소제목\]\s*", "[구분선]\n", body, flags=re.MULTILINE)
+            body = re.sub(r"^[ \t]*(?:\[소제목\]\s*)+", "[구분선]\n", body, flags=re.MULTILINE)
+            body = re.sub(r"\[소제목\]\s*", "", body)
             # FAQ 스타일링: '자주 묻는 질문' 머리말은 소제목 처리
             if result.get("faq_str"):
                 result["faq_questions"] = _faq_questions(result["faq_str"])
