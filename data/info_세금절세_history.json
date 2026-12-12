@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-13",
+    "timestamp": "2026-12-13T04:49:35.781962+09:00",
+    "run_slot": "13",
+    "keyword": "신용카드 소득공제 한도",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 신용카드 소득공제 한도, 최대 350만원 환급 조건",
+    "tags": [
+      "신용카드소득공제",
+      "연말정산",
+      "소득공제",
+      "세금환급",
+      "절세팁"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224514074896",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "총급여 7,000만원 이하 근로자의 경우 자녀가 1명 있다면 신용카드 등 사용금액에 대한 소득공제 기본 한도가 기존 300만원에서 350만원으로 상향 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "7,000만원",
+        "source": null
+      },
+      {
+        "value": "300만원",
+        "source": null
+      },
+      {
+        "value": "350만원",
+        "source": null
+      },
+      {
+        "value": "25%",
+        "source": null
+      },
+      {
+        "value": "1명",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-12",
     "timestamp": "2026-12-12T05:54:59.369781+09:00",
     "run_slot": "13",
