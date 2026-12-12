@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-13",
+    "timestamp": "2026-12-13T07:14:50.907939+09:00",
+    "run_slot": "15",
+    "keyword": "치아보험 보장 내용 비교",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "치아보험 | 월 1만원대로 100만원 보장 총정리",
+    "tags": [
+      "치아보험",
+      "보장내용",
+      "가입요령",
+      "치과치료",
+      "치아보험비교"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224514111969",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "월 1만원대로 충치 및 잇몸 질환 치료 시 최대 100만원까지 보장받을 수 있는 치아보험 상품이 있다.",
+    "claim_numbers": [
+      {
+        "value": "1만원대",
+        "source": null
+      },
+      {
+        "value": "100만원",
+        "source": null
+      },
+      {
+        "value": "47만원",
+        "source": null
+      },
+      {
+        "value": "150만원",
+        "source": null
+      },
+      {
+        "value": "1만 5천원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-11",
     "timestamp": "2026-12-11T12:27:33.137572+09:00",
     "run_slot": "19",
