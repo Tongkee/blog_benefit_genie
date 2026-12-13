@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-14",
+    "timestamp": "2026-12-14T06:23:34.467062+09:00",
+    "run_slot": "15",
+    "keyword": "주택담보대출 금리 비교",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 주택담보대출 금리 비교 | 3%대 상품도 나온다?",
+    "tags": [
+      "주택담보대출",
+      "금리비교",
+      "주택자금대출",
+      "재테크",
+      "금융상품",
+      "2026년",
+      "대출금리"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224515085661",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 현재 주택담보대출은 금리 안정세를 보이면서 신용점수 700점 이상, DSR 40% 이하인 조건 등에서 3%대 금리 상품을 찾아볼 수 있으며, 최대 LTV 70%까지 가능하다.",
+    "claim_numbers": [
+      {
+        "value": "3%",
+        "source": "은행권 및 금융감독원, 2026년 기준."
+      },
+      {
+        "value": "700점",
+        "source": null
+      },
+      {
+        "value": "40%",
+        "source": null
+      },
+      {
+        "value": "70%",
+        "source": null
+      },
+      {
+        "value": "0.94%p",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-12",
     "timestamp": "2026-12-12T10:37:41.706294+09:00",
     "run_slot": "17",
