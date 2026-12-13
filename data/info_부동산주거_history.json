@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-13",
+    "timestamp": "2026-12-13T11:09:03.849561+09:00",
+    "run_slot": "19",
+    "keyword": "확정일자 전입신고 방법",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "전세 2억 지키는 확정일자 전입신고 방법 | 당일 효력 조건 총정리",
+    "tags": [
+      "확정일자전입신고방법",
+      "전입신고효력",
+      "확정일자받는법",
+      "대항력우선변제권",
+      "주택임대차보호법",
+      "전세보증금보호",
+      "정부24전입신고"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224514246074",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "서울 기준 1억 6,500만원 이하 주택에 한해 최대 5,500만원까지 최우선 배당을 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "1억 6,500만원",
+        "source": "대법원 인터넷등기소 및 국토교통부, 2026년 기준"
+      },
+      {
+        "value": "5,500만원",
+        "source": "대법원 인터넷등기소 및 국토교통부, 2026년 기준"
+      },
+      {
+        "value": "1억 4,500만원",
+        "source": null
+      },
+      {
+        "value": "4,800만원",
+        "source": null
+      },
+      {
+        "value": "6,500만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-12",
     "timestamp": "2026-12-12T08:20:00.769336+09:00",
     "run_slot": "15",
