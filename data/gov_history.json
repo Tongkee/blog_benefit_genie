@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-13",
+    "timestamp": "2026-12-13T22:33:38.593020+09:00",
+    "run_slot": "22",
+    "keyword": "취약계층 에너지 지원 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "에너지바우처 신청 | 최대 37만9천원 받는 조건과 방법",
+    "tags": [
+      "에너지바우처",
+      "에너지지원금",
+      "취약계층지원",
+      "동절기바우처",
+      "복지로신청",
+      "2026정부지원",
+      "공공요금할인"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224514852208",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "에너지바우처 제도를 통해 취약계층은 최대 37만9천원의 지원을 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "37만9천원",
+        "source": "복지로 공식 기관"
+      },
+      {
+        "value": "14만9천원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-12",
     "timestamp": "2026-12-12T00:07:24.352129+09:00",
     "run_slot": "23",
