@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-14",
+    "timestamp": "2026-12-14T23:07:39.354269+09:00",
+    "run_slot": "22",
+    "keyword": "신혼부부 디딤돌대출 조건",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "신혼부부 디딤돌대출 | 최대 4억원 한도 조건과 신청법",
+    "tags": [
+      "신혼부부디딤돌대출",
+      "디딤돌대출조건",
+      "주택도시기금",
+      "신혼부부대출",
+      "주택구입자금",
+      "2026정부지원",
+      "대출금리"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224516288649",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "신혼부부 디딤돌대출은 부부합산 연소득 8,500만원 이하, 주택 평가액 6억원 이하, 전용면적 85제곱미터 이하 주택을 대상으로 최대 4억원까지 지원한다.",
+    "claim_numbers": [
+      {
+        "value": "8,500만원",
+        "source": "주택도시기금 포털"
+      },
+      {
+        "value": "6억원",
+        "source": "주택도시기금 포털"
+      },
+      {
+        "value": "85제곱미터",
+        "source": "주택도시기금 포털"
+      },
+      {
+        "value": "4억원",
+        "source": "주택도시기금 포털"
+      }
+    ],
+    "verify_event": "주택도시기금 신혼부부 디딤돌대출 관련 최신 공고 발표",
+    "verify_date": null
+  },
+  {
     "date": "2026-12-13",
     "timestamp": "2026-12-13T22:33:38.593020+09:00",
     "run_slot": "22",
