@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T05:57:22.843390+09:00",
+    "run_slot": "13",
+    "keyword": "연말정산 인적공제 조건",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 연말정산 인적공제 | 1인당 150만원 돌려받는 조건",
+    "tags": [
+      "연말정산",
+      "인적공제",
+      "소득공제",
+      "기본공제",
+      "절세팁",
+      "부양가족공제",
+      "세테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224516496262",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "연말정산 기본공제는 생계를 같이하는 가족 1인당 과세대상 소득을 연 150만원씩 깎아주는 제도이다.",
+    "claim_numbers": [
+      {
+        "value": "150만원",
+        "source": "국세청 홈택스, 2026년 기준"
+      },
+      {
+        "value": "100만원",
+        "source": null
+      },
+      {
+        "value": "5,000만원",
+        "source": "소득세법 제55조 세율표 및 국세청, 2026년 기준"
+      },
+      {
+        "value": "8,800만원",
+        "source": "소득세법 제55조 세율표 및 국세청, 2026년 기준"
+      },
+      {
+        "value": "39만 6,000원",
+        "source": null
+      }
+    ],
+    "verify_event": "연말정산 간소화 서비스 공식 개통",
+    "verify_date": "2026-01-31"
+  },
+  {
     "date": "2026-12-14",
     "timestamp": "2026-12-14T04:07:18.637527+09:00",
     "run_slot": "13",
