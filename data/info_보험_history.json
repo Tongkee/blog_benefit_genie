@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-14",
+    "timestamp": "2026-12-14T09:06:31.549991+09:00",
+    "run_slot": "17",
+    "keyword": "암 진단비 얼마가 적당",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "암 진단비 1억, 정말 필요할까? 2026년 핵심 점검",
+    "tags": [
+      "암보험",
+      "진단비",
+      "보험료",
+      "보장내용",
+      "가입요령",
+      "보험비교",
+      "2026년"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224515185433",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "암 보험은 가입 후 90일의 면책 기간이 있으며, 40대 남성 비흡연자 기준으로 암 진단비 1억원 설정 시 월 70만원 납입 조건에서 약 70만원의 보험료가 발생한다.",
+    "claim_numbers": [
+      {
+        "value": "90일",
+        "source": null
+      },
+      {
+        "value": "1억원",
+        "source": null
+      },
+      {
+        "value": "70만원",
+        "source": null
+      },
+      {
+        "value": "40대",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-13",
     "timestamp": "2026-12-13T07:14:50.907939+09:00",
     "run_slot": "15",
