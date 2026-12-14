@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-14",
+    "timestamp": "2026-12-14T10:55:25.489139+09:00",
+    "run_slot": "19",
+    "keyword": "특별공급 신혼부부 조건",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 신혼부부 특별공급 조건: 최대 OO만원 혜택 받는 법",
+    "tags": [
+      "신혼부부특공",
+      "특별공급",
+      "신혼부부",
+      "주택청약",
+      "내집마련",
+      "신혼부부주택",
+      "청약조건"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224515318575",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 신혼부부 특별공급은 혼인 기간 7년 이내인 무주택 세대 구성원을 대상으로 하며, 3억원 아파트를 연 2% 금리로 30년 만기 대출 시 시중은행 대비 연 600만원의 절감 효과와 최대 수천만 원의 주거 비용을 아낄 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "2026년",
+        "source": "국토교통부"
+      },
+      {
+        "value": "7년",
+        "source": null
+      },
+      {
+        "value": "120%",
+        "source": null
+      },
+      {
+        "value": "3억원",
+        "source": null
+      },
+      {
+        "value": "2%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-13",
     "timestamp": "2026-12-13T11:09:03.849561+09:00",
     "run_slot": "19",
