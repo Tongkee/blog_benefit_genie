@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T16:36:58.985192+09:00",
+    "run_slot": "19",
+    "keyword": "생애최초 특별공급 자격",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 생애최초 특공 | 자격과 30% 배정 조건 총정리",
+    "tags": [
+      "생애최초특별공급",
+      "부동산청약",
+      "내집마련",
+      "청약자격",
+      "2026청약",
+      "신혼부부",
+      "주거지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224517218670",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 수도권 공공 및 민간 분양에서 생애최초 특별공급은 전체 물량의 30% 수준으로 배정되며, 분양가 5억원 기준 LTV 최대 80% 적용 시 필요 현금은 약 1억원 선이고 청약통장 납입 기간은 24개월 이상이어야 한다.",
+    "claim_numbers": [
+      {
+        "value": "30%",
+        "source": null
+      },
+      {
+        "value": "5억원",
+        "source": null
+      },
+      {
+        "value": "80%",
+        "source": null
+      },
+      {
+        "value": "1억원",
+        "source": null
+      },
+      {
+        "value": "24개월",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-14",
     "timestamp": "2026-12-14T10:55:25.489139+09:00",
     "run_slot": "19",
