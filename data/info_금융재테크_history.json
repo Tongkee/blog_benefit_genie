@@ -1,5 +1,46 @@
 [
   {
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T10:27:28.018663+09:00",
+    "run_slot": "15",
+    "keyword": "청년미래적금 가입 조건",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026년 청년미래적금 | 월 50만원 납입 시 최대 2,255만원 모으는 법",
+    "tags": [
+      "청년미래적금",
+      "청년적금",
+      "정부지원적금",
+      "2026년적금",
+      "사회초년생재테크",
+      "사회초년생",
+      "20대재테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224516714752",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "청년미래적금은 월 50만원 납입 시 3년 만기 기준 최대 약 2,255만원을 모을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "50만원",
+        "source": null
+      },
+      {
+        "value": "2,255만원",
+        "source": null
+      },
+      {
+        "value": "3년",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-14",
     "timestamp": "2026-12-14T06:23:34.467062+09:00",
     "run_slot": "15",
