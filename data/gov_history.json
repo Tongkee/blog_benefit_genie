@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-16",
+    "timestamp": "2026-12-16T04:34:03.559936+09:00",
+    "run_slot": "04",
+    "keyword": "육아휴직급여 계산 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "육아휴직급여 계산 방법 | 최대 월 150만원 받는 조건",
+    "tags": [
+      "육아휴직급여",
+      "육아휴직급여계산기",
+      "육아휴직신청",
+      "고용24",
+      "정부지원금",
+      "육아휴직조건",
+      "부모급여"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224518160064",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "육아휴직급여는 최대 월 150만원을 받을 수 있으며 피보험 단위기간이 통산하여 180일 이상인 근로자가 대상이다.",
+    "claim_numbers": [
+      {
+        "value": "150만원",
+        "source": null
+      },
+      {
+        "value": "180일",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-14",
     "timestamp": "2026-12-14T23:07:39.354269+09:00",
     "run_slot": "22",
