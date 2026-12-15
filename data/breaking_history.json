@@ -854,5 +854,13 @@
   "track": "tech",
   "urgency": 4,
   "dispatched": true
+ },
+ "코스피-5000선-붕괴": {
+  "date": "2026-12-15",
+  "at": "2026-12-15T11:05:43.904321+09:00",
+  "issue": "코스피 12거래일 만에 장중 5000선 하회 및 외국인 대규모 매도",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
