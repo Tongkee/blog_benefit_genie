@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-16",
+    "timestamp": "2026-12-16T09:27:37.573048+09:00",
+    "run_slot": "13",
+    "keyword": "중소기업 취업자 소득세 감면",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "중소기업 취업자 소득세 감면 | 최대 200만원 환급 조건 총정리",
+    "tags": [
+      "중소기업취업자소득세감면",
+      "연말정산소득세감면",
+      "청년소득세감면",
+      "중소기업소득세감면",
+      "연말정산환급",
+      "2026연말정산",
+      "근로소득세감면"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224518448867",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "만 19세부터 34세 청년은 연간 최대 200만원 한도로 소득세를 90%까지 감면받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "200만원",
+        "source": "국세청, 2026년 기준 중소기업 취업자에 대한 소득세 감면 안내"
+      },
+      {
+        "value": "90%",
+        "source": "국세청, 2026년 기준 중소기업 취업자에 대한 소득세 감면 안내"
+      },
+      {
+        "value": "만 19세부터 34세",
+        "source": null
+      },
+      {
+        "value": "5년",
+        "source": null
+      },
+      {
+        "value": "1,000만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-15",
     "timestamp": "2026-12-15T05:57:22.843390+09:00",
     "run_slot": "13",
