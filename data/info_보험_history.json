@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-16",
+    "timestamp": "2026-12-16T12:51:13.756150+09:00",
+    "run_slot": "17",
+    "keyword": "여행자보험 휴대품 손해 보장",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "여행자보험 휴대품 손해, 1년에 최대 47만원 아낄 수 있어요",
+    "tags": [
+      "여행자보험",
+      "휴대품손해",
+      "여행보험",
+      "해외여행",
+      "보험료절약",
+      "보장내용"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224518736687",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "여행자보험의 휴대품 손해 보장 내용을 비교하여 연간 최대 47만원까지 절약할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "47만원",
+        "source": null
+      },
+      {
+        "value": "20만원",
+        "source": null
+      },
+      {
+        "value": "50만원",
+        "source": null
+      },
+      {
+        "value": "30만원",
+        "source": null
+      },
+      {
+        "value": "10만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-15",
     "timestamp": "2026-12-15T14:20:59.875727+09:00",
     "run_slot": "17",
