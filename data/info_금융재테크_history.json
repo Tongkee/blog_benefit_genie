@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T05:06:56.025602+09:00",
+    "run_slot": "19",
+    "keyword": "파킹통장 금리 비교 방법",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 파킹통장 금리 비교 | 1억 보호 조건 총정리",
+    "tags": [
+      "파킹통장",
+      "금리비교",
+      "예금자보호",
+      "재테크",
+      "파킹통장금리",
+      "재테크팁",
+      "금융정보"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224519683357",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2025년 9월 1일부터 예금자보호 한도가 1억원으로 상향되어 적용되고 있으며, 저축은행 파킹통장 상품은 최고 연 8%대의 금리를 제공한다.",
+    "claim_numbers": [
+      {
+        "value": "1억원",
+        "source": "금융감독원 금융상품한눈에, 2026년 기준"
+      },
+      {
+        "value": "연 8%",
+        "source": "금융감독원 금융상품한눈에, 2026년 기준"
+      },
+      {
+        "value": "3천만원",
+        "source": null
+      },
+      {
+        "value": "연 5%",
+        "source": null
+      },
+      {
+        "value": "5천만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-16",
     "timestamp": "2026-12-16T11:28:55.163049+09:00",
     "run_slot": "15",
