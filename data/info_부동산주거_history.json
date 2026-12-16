@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T02:14:42.072142+09:00",
+    "run_slot": "15",
+    "keyword": "LH 국민임대 신청 방법",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 LH 국민임대 | 시세 60% 입주 자격과 신청 방법 총정리",
+    "tags": [
+      "LH국민임대",
+      "국민임대주택",
+      "LH청약플러스",
+      "공공임대",
+      "국민임대신청방법",
+      "무주택세대구성원",
+      "임대보증금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224519627148",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "LH 국민임대는 시세의 60~80% 수준으로 최장 30년 거주가 가능한 주거 안전망이다.",
+    "claim_numbers": [
+      {
+        "value": "60~80%",
+        "source": "LH 한국토지주택공사, 2026년 기준 국민임대주택 입주자 모집 공고"
+      },
+      {
+        "value": "30년",
+        "source": "LH 한국토지주택공사, 2026년 기준 국민임대주택 입주자 모집 공고"
+      },
+      {
+        "value": "70%",
+        "source": "LH 한국토지주택공사, 2026년 기준 국민임대주택 입주자 모집 공고"
+      },
+      {
+        "value": "6.0%",
+        "source": "LH 청약플러스 임대보증금 전환이자율 연 6.0% 적용 기준, 2026년"
+      }
+    ],
+    "verify_event": "2026년 기준 국민임대주택 입주자 모집 공고 발표",
+    "verify_date": null
+  },
+  {
     "date": "2026-12-15",
     "timestamp": "2026-12-15T16:36:58.985192+09:00",
     "run_slot": "19",
