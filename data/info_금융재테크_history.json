@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-16",
+    "timestamp": "2026-12-16T11:28:55.163049+09:00",
+    "run_slot": "15",
+    "keyword": "CMA 통장 이자 비교",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 CMA 통장 이자 비교 | 연 3%대 수익률 조건 총정리",
+    "tags": [
+      "CMA통장이자비교",
+      "CMA금리비교",
+      "파킹통장비교",
+      "발행어음형CMA",
+      "RP형CMA",
+      "비상금통장추천",
+      "2026재테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224518619199",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "일반 은행 입출금 통장의 연 0.1% 수준 금리와 비교하여, 증권사 CMA는 하루만 예치해도 연 3%대 금리를 제공하며 1,000만원을 6개월 동안 보관하면 약 15만원의 수익이 생겨난다.",
+    "claim_numbers": [
+      {
+        "value": "연 0.1%",
+        "source": "금융감독원 금융상품한눈에, 2026년 기준"
+      },
+      {
+        "value": "1억원",
+        "source": null
+      },
+      {
+        "value": "300만원",
+        "source": "금융감독원 금융상품한눈에 시뮬레이션, 2026년 기준"
+      },
+      {
+        "value": "1,000만원",
+        "source": "금융감독원 금융상품한눈에 시뮬레이션, 2026년 기준"
+      },
+      {
+        "value": "3,000만원",
+        "source": "금융감독원 금융상품한눈에 시뮬레이션, 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-15",
     "timestamp": "2026-12-15T10:27:28.018663+09:00",
     "run_slot": "15",
