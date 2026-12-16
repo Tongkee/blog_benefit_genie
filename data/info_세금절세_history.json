@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T00:33:14.132627+09:00",
+    "run_slot": "13",
+    "keyword": "부가가치세 신고 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2027년 부가가치세 신고, AI로 30% 더 쉽게! 1만8천 세무사 지원",
+    "tags": [
+      "부가가치세",
+      "세금신고",
+      "AI세무",
+      "세무상담",
+      "국세청",
+      "절세",
+      "세금환급"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224519571689",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2027년부터 국세청은 '모두의 AI' 서비스를 통해 전국 1만 8천 세무사와 연계하여 부가가치세 신고 시간 최대 30% 단축 및 개인 맞춤형 세금 상담을 지원한다.",
+    "claim_numbers": [
+      {
+        "value": "1만 8천",
+        "source": "국세청 뉴스, 2026년 12월 15일 기준."
+      },
+      {
+        "value": "30%",
+        "source": "국세청 뉴스, 2026년 12월 15일 기준."
+      },
+      {
+        "value": "70만원",
+        "source": null
+      },
+      {
+        "value": "840만원",
+        "source": null
+      },
+      {
+        "value": "20만원",
+        "source": null
+      }
+    ],
+    "verify_event": "2027년 AI 세무 서비스 순차적 공개 및 부가가치세 신고 관련 국세청 공식 발표",
+    "verify_date": "2027-01-01"
+  },
+  {
     "date": "2026-12-16",
     "timestamp": "2026-12-16T09:27:37.573048+09:00",
     "run_slot": "13",
