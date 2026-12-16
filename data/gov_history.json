@@ -1,6 +1,55 @@
 [
   {
     "date": "2026-12-16",
+    "timestamp": "2026-12-16T21:02:08.216770+09:00",
+    "run_slot": "20",
+    "keyword": "청년 월세 한시 특별지원 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "청년 월세 지원 | 월 최대 20만원 받는 조건과 신청법",
+    "tags": [
+      "청년월세지원",
+      "정부지원금",
+      "2026청년혜택",
+      "월세지원조건",
+      "복지로",
+      "주거안정",
+      "청년정책"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224519362162",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "청년 월세 한시 특별지원은 만 19세 이상 34세 이하 청년에게 월 최대 20만 원씩 12개월 동안 총 240만 원의 주거비를 지원한다.",
+    "claim_numbers": [
+      {
+        "value": "월 최대 20만 원",
+        "source": "복지로 공식 누리집, 2026년 기준 청년 월세 지원 사업 안내"
+      },
+      {
+        "value": "12개월",
+        "source": "복지로 공식 누리집, 2026년 기준 청년 월세 지원 사업 안내"
+      },
+      {
+        "value": "총 240만 원",
+        "source": "복지로 공식 누리집, 2026년 기준 청년 월세 지원 사업 안내"
+      },
+      {
+        "value": "5,000만 원",
+        "source": null
+      },
+      {
+        "value": "70만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
+    "date": "2026-12-16",
     "timestamp": "2026-12-16T04:34:03.559936+09:00",
     "run_slot": "04",
     "keyword": "육아휴직급여 계산 방법",
