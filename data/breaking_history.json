@@ -862,5 +862,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "코스피-급락-미국긴축": {
+  "date": "2026-12-16",
+  "at": "2026-12-16T20:47:21.362591+09:00",
+  "issue": "코스피 2.5% 급락 및 미 긴축 우려",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
