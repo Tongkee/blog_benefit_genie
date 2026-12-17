@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-18",
+    "timestamp": "2026-12-18T00:21:09.202491+09:00",
+    "run_slot": "17",
+    "keyword": "부가가치세 신고 방법 간이과세",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 부가가치세 신고 | 간이과세자, 최대 4800만원까지 혜택",
+    "tags": [
+      "부가가치세",
+      "간이과세자",
+      "세금신고",
+      "절세",
+      "사업자",
+      "종합소득세",
+      "세금환급",
+      "사업자세금",
+      "세금계산서",
+      "부동산"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224520942613",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "간이과세자는 직전 연도 공급대가 합계액이 4,800만원 미만인 개인사업자가 해당되며, 연 매출 3,000만원인 음식점 사업자의 경우 계산된 납부세액은 240만원이다.",
+    "claim_numbers": [
+      {
+        "value": "4,800만원",
+        "source": "국세청, 2026년 기준."
+      },
+      {
+        "value": "3,000만원",
+        "source": null
+      },
+      {
+        "value": "240만원",
+        "source": null
+      }
+    ],
+    "verify_event": "국세청 부가가치세 확정신고",
+    "verify_date": "2026-07-31"
+  },
+  {
     "date": "2026-12-17",
     "timestamp": "2026-12-17T00:33:14.132627+09:00",
     "run_slot": "13",
