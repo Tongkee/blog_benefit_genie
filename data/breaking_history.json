@@ -870,5 +870,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "삼성전자-미국반도체투자": {
+  "date": "2026-12-17",
+  "at": "2026-12-17T22:23:53.200994+09:00",
+  "issue": "삼성전자, 美 반도체 투자 1330억달러로 확대 및 테일러 공장 추가 건설",
+  "track": "tech",
+  "urgency": 4,
+  "dispatched": true
  }
 }
