@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T20:14:07.324761+09:00",
+    "run_slot": "13",
+    "keyword": "도수치료 실손보험 보장 조건",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "5세대 실손 | 도수치료 보장 조건 총정리",
+    "tags": [
+      "실손보험",
+      "5세대실손",
+      "도수치료",
+      "보험료할인",
+      "비급여치료"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224520679205",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2013년 3월 이전 가입한 1·2세대 실손보험 가입자가 5세대 실손으로 전환 시 3년간 보험료의 50%를 할인받고, 비중증 비급여 항목 자기부담률은 20%로 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "2026년 5월 6일",
+        "source": null
+      },
+      {
+        "value": "2013년 3월 1일",
+        "source": null
+      },
+      {
+        "value": "2013년 3월 2일",
+        "source": null
+      },
+      {
+        "value": "50%",
+        "source": null
+      },
+      {
+        "value": "15만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-16",
     "timestamp": "2026-12-16T12:51:13.756150+09:00",
     "run_slot": "17",
