@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T15:02:41.502615+09:00",
+    "run_slot": "14",
+    "keyword": "국민취업지원제도 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "국민취업지원제도 신청 | 최대 540만원 지원받는 조건",
+    "tags": [
+      "국민취업지원제도",
+      "정부지원금",
+      "청년지원금",
+      "구직촉진수당",
+      "취업지원",
+      "복지로",
+      "2026정부지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224520302206",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "국민취업지원제도는 최대 540만 원을 지원받을 수 있으며 1유형 청년은 기준 중위소득 120% 이하 및 재산 5억 원 이하 기준이 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "540만 원",
+        "source": "고용24"
+      },
+      {
+        "value": "120%",
+        "source": null
+      },
+      {
+        "value": "4억 원",
+        "source": null
+      },
+      {
+        "value": "5억 원",
+        "source": null
+      },
+      {
+        "value": "50만 원",
+        "source": null
+      }
+    ],
+    "verify_event": "2026년 기준 중위소득 고시 발표",
+    "verify_date": "2026-08-31"
+  },
+  {
     "date": "2026-12-16",
     "timestamp": "2026-12-16T21:02:08.216770+09:00",
     "run_slot": "20",
