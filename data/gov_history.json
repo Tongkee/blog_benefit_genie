@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-18",
+    "timestamp": "2026-12-18T14:22:57.839398+09:00",
+    "run_slot": "14",
+    "keyword": "신혼부부 주택청약 1순위 조건",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "신혼부부 청약 1순위 조건 | 만점 84점 구조와 납입 25만원",
+    "tags": [
+      "신혼부부청약",
+      "주택청약1순위",
+      "청약가점",
+      "청약통장납입인정",
+      "청약홈",
+      "공공분양",
+      "주택공급규칙"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224521628283",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "신혼부부 청약 1순위의 가점은 최대 84점 만점 구조이며, 공공분양의 월 납입인정 한도는 25만원이다.",
+    "claim_numbers": [
+      {
+        "value": "84점",
+        "source": null
+      },
+      {
+        "value": "25만원",
+        "source": null
+      },
+      {
+        "value": "10만원",
+        "source": null
+      },
+      {
+        "value": "300만원",
+        "source": null
+      },
+      {
+        "value": "85제곱미터",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-17",
     "timestamp": "2026-12-17T15:02:41.502615+09:00",
     "run_slot": "14",
