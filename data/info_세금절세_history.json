@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-19",
+    "timestamp": "2026-12-19T01:35:42.445015+09:00",
+    "run_slot": "19",
+    "keyword": "교육비 세액공제 대상",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 교육비 세액공제 | 최대 15% 환급 대상과 한도 총정리",
+    "tags": [
+      "교육비세액공제",
+      "교육비공제대상",
+      "연말정산교육비",
+      "학원비세액공제",
+      "대학등록금공제",
+      "절세팁",
+      "연말정산환급"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224522292837",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "근로소득자가 본인과 기본공제 대상자를 위해 지출한 교육비는 15% 세액공제를 받으며, 취학 전 아동과 초·중·고등학생은 1인당 연 300만원 한도, 대학생은 1인당 연 900만원 한도가 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "15%",
+        "source": null
+      },
+      {
+        "value": "50만원",
+        "source": null
+      },
+      {
+        "value": "300만원",
+        "source": null
+      },
+      {
+        "value": "900만원",
+        "source": null
+      },
+      {
+        "value": "800만원",
+        "source": null
+      }
+    ],
+    "verify_event": "국세청 연말정산 안내 발표",
+    "verify_date": "2026-01-31"
+  },
+  {
     "date": "2026-12-18",
     "timestamp": "2026-12-18T00:21:09.202491+09:00",
     "run_slot": "17",
