@@ -886,5 +886,13 @@
   "track": "tech",
   "urgency": 4,
   "dispatched": true
+ },
+ "일본은행-기준금리인상": {
+  "date": "2026-12-18",
+  "at": "2026-12-18T21:58:00.917852+09:00",
+  "issue": "일본은행, 기준금리 1.5%로 인상…31년 만에 최고 수준",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
