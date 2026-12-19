@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20T00:36:46.640454+09:00",
+    "run_slot": "19",
+    "keyword": "간이과세자 일반과세자 차이",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 간이과세자 일반과세자 차이 | 매입 환급 조건 총정리",
+    "tags": [
+      "간이과세자",
+      "일반과세자",
+      "부가가치세",
+      "세금환급",
+      "매입세액공제",
+      "개인사업자",
+      "절세팁"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224523350011",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "일반과세자는 매입세액이 매출세액을 초과할 때 차액을 환급받으나 간이과세자는 환급 구조가 제한되며, 직전 연도 공급대가가 8,000만원 이상이면 다음 해 7월 1일부터 일반과세자로 자동 전환된다.",
+    "claim_numbers": [
+      {
+        "value": "5천만원",
+        "source": "국세청 부가가치세 안내, 2026년 기준"
+      },
+      {
+        "value": "8,000만원",
+        "source": null
+      }
+    ],
+    "verify_event": "부가가치세 간이과세 기준 금액 고시 발표",
+    "verify_date": "2026-07-31"
+  },
+  {
     "date": "2026-12-19",
     "timestamp": "2026-12-19T01:35:42.445015+09:00",
     "run_slot": "19",
