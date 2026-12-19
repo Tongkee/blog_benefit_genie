@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-19",
+    "timestamp": "2026-12-19T23:24:09.131136+09:00",
+    "run_slot": "17",
+    "keyword": "카드 리볼빙 위험성",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "카드 리볼빙 잔액 7조원 돌파 — 20% 고금리 피하는 조건 총정리",
+    "tags": [
+      "카드리볼빙",
+      "금융상식",
+      "신용카드",
+      "재테크",
+      "사회초년생",
+      "카드대출",
+      "금리비교"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224523283628",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "카드 리볼빙 잔액이 7조원을 돌파했고 수수료율은 연 14%에서 최고 20%까지 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "7조원",
+        "source": null
+      },
+      {
+        "value": "14%",
+        "source": null
+      },
+      {
+        "value": "20%",
+        "source": null
+      },
+      {
+        "value": "100만원",
+        "source": null
+      },
+      {
+        "value": "18%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-18",
     "timestamp": "2026-12-18T19:45:12.049626+09:00",
     "run_slot": "13",
