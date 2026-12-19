@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-19",
+    "timestamp": "2026-12-19T14:09:06.468344+09:00",
+    "run_slot": "14",
+    "keyword": "국가건강검진 대상 항목 2026",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "2026 국가건강검진 대상 | 본인부담금 0원으로 암 검진 받는 조건",
+    "tags": [
+      "국가건강검진",
+      "2026국가건강검진",
+      "건강검진대상자조회",
+      "일반건강검진",
+      "암검진",
+      "국민건강보험공단",
+      "무료건강검진"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224522776456",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 기준 짝수년도 출생자는 국가건강검진 대상 항목인 일반건강검진과 5대 암 검진을 본인부담금 0원으로 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "2026년",
+        "source": "국민건강보험공단"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-18",
     "timestamp": "2026-12-18T14:22:57.839398+09:00",
     "run_slot": "14",
