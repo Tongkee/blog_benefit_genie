@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-19",
+    "timestamp": "2026-12-19T21:00:02.291554+09:00",
+    "run_slot": "15",
+    "keyword": "전세자금대출 조건 한도",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 버팀목 전세자금대출 | 연 1.9~3.5% 금리 받는 조건 총정리",
+    "tags": [
+      "버팀목전세대출",
+      "전세자금대출",
+      "주택도시기금",
+      "무주택자",
+      "신혼부부대출",
+      "2026부동산",
+      "전세계약"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224523141100",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 버팀목 전세자금대출은 무주택 세대구성원을 대상으로 최대 3억원 한도 내에서 연 1.9%~3.5%의 금리를 제공하며, 수도권 기준 일반 가구는 최대 1억 2천만원, 신혼부부는 최대 3억원까지 한도가 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "연 1.9~3.5%",
+        "source": "주택도시기금"
+      },
+      {
+        "value": "1억 2천만원",
+        "source": null
+      },
+      {
+        "value": "3억원",
+        "source": null
+      },
+      {
+        "value": "연 2.5%",
+        "source": null
+      },
+      {
+        "value": "5천만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-18",
     "timestamp": "2026-12-18T01:43:44.117200+09:00",
     "run_slot": "19",
