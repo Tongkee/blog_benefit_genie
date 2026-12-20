@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20T21:04:13.351843+09:00",
+    "run_slot": "15",
+    "keyword": "버팀목 전세자금대출 자격",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 버팀목 전세자금대출 | 최대 3억 9500만원 받는 조건 총정리",
+    "tags": [
+      "버팀목전세자금대출",
+      "전세자금대출",
+      "청년주거지원",
+      "신혼부부주거지원",
+      "주택도시기금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224524218377",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "버팀목 전세자금대출은 무주택 세대주를 대상으로 소득과 자산 기준을 충족하면 최대 3억 9500만원까지 연 1.9%에서 3.5%의 금리로 이용할 수 있는 주거 지원 상품이다.",
+    "claim_numbers": [
+      {
+        "value": "3억 9500만원",
+        "source": "주택도시기금"
+      },
+      {
+        "value": "1.9%",
+        "source": "주택도시기금"
+      },
+      {
+        "value": "3.5%",
+        "source": "주택도시기금"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-19",
     "timestamp": "2026-12-19T21:00:02.291554+09:00",
     "run_slot": "15",
