@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20T23:35:17.521987+09:00",
+    "run_slot": "17",
+    "keyword": "금 투자 방법 KRX 금시장",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "2026 KRX 금시장 | 비과세 0원 수수료 혜택 총정리",
+    "tags": [
+      "KRX금시장",
+      "금투자방법",
+      "금재테크",
+      "금비과세",
+      "금시세",
+      "재테크정보",
+      "금현물거래"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224524370922",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "KRX 금시장은 매매차익에 세금이 0원이며 금융소득종합과세를 피할 수 있고 실물 인출 시 10%의 부가가치세가 붙는다.",
+    "claim_numbers": [
+      {
+        "value": "15.4%",
+        "source": "한국거래소(KRX), 2026년 기준"
+      },
+      {
+        "value": "0원",
+        "source": "한국거래소(KRX), 2026년 기준"
+      },
+      {
+        "value": "10%",
+        "source": null
+      },
+      {
+        "value": "1g",
+        "source": "한국거래소(KRX), 2026년 기준"
+      },
+      {
+        "value": "2,000만 원",
+        "source": "한국거래소 및 국세청 금융소득 안내, 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-19",
     "timestamp": "2026-12-19T23:24:09.131136+09:00",
     "run_slot": "17",
