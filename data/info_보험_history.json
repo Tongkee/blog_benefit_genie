@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20T19:20:56.851042+09:00",
+    "run_slot": "13",
+    "keyword": "펫보험 가입 조건 보장 비교",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "펫보험 가입 전 꼭 볼 것 | 최대 1000만원 보장 비교",
+    "tags": [
+      "펫보험",
+      "동물병원비",
+      "반려동물보험",
+      "카카오페이손해보험",
+      "보험다모아",
+      "동물등록할인",
+      "2026펫보험"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224524126916",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "펫보험은 연간 최대 1000만원까지 의료비를 보장받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "1000만원",
+        "source": "주요 손해보험사 상품 약관, 2026년 기준"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-18",
     "timestamp": "2026-12-18T21:46:19.102050+09:00",
     "run_slot": "15",
