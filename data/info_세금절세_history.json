@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-21",
+    "timestamp": "2026-12-21T20:52:43.945149+09:00",
+    "run_slot": "13",
+    "keyword": "자동차세 연납 할인 신청",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "자동차세 연납 할인 신청 | 1월에 최대 4.58% 아끼는 조건",
+    "tags": [
+      "자동차세연납",
+      "세금절세",
+      "자동차세할인",
+      "위택스",
+      "지방세할인",
+      "1월연납",
+      "차량유지비"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224525580717",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "자동차세 연납 제도를 통해 1월에 미리 납부하면 연간 세액의 약 4.58퍼센트의 할인 혜택을 받을 수 있으며, 2000시시 기준 연간 세액이 50만 원인 차량은 약 2만 2천 원, 1600시시 준중형 차량은 연간 세액이 30만 원인 경우 약 1만 3천 원 정도를 아끼게 된다.",
+    "claim_numbers": [
+      {
+        "value": "4.58퍼센트",
+        "source": "행정안전부 위택스, 2026년 기준"
+      },
+      {
+        "value": "2000시시",
+        "source": null
+      },
+      {
+        "value": "50만 원",
+        "source": null
+      },
+      {
+        "value": "2만 2천 원",
+        "source": null
+      },
+      {
+        "value": "1600시시",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-20",
     "timestamp": "2026-12-20T00:36:46.640454+09:00",
     "run_slot": "19",
