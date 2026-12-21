@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-22",
+    "timestamp": "2026-12-22T04:58:44.933304+09:00",
+    "run_slot": "19",
+    "keyword": "디딤돌대출 조건 금리",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 디딤돌대출 | 최대 2.5억원 저금리 조건 총정리",
+    "tags": [
+      "디딤돌대출",
+      "주택도시기금",
+      "내집마련",
+      "디딤돌금리",
+      "정책대출",
+      "무주택자",
+      "주거지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224525926164",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "디딤돌대출은 무주택 서민을 위해 최대 2.5억 원까지 연 2~3대 후반 금리로 지원하는 정책상품이며, 신청인과 배우자의 합산 연소득은 6천만 원 이하(신혼부부는 8천5백만 원 이하), 취득 주택 평가 가격은 5억 원 이하 및 면적 85제곱미터 이하 조건으로 지원된다.",
+    "claim_numbers": [
+      {
+        "value": "2.5억 원",
+        "source": null
+      },
+      {
+        "value": "6천만 원",
+        "source": null
+      },
+      {
+        "value": "8천5백만 원",
+        "source": null
+      },
+      {
+        "value": "5억 원",
+        "source": null
+      },
+      {
+        "value": "85제곱미터",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-20",
     "timestamp": "2026-12-20T21:04:13.351843+09:00",
     "run_slot": "15",
