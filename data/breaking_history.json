@@ -894,5 +894,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "코스피-산타랠리-급등": {
+  "date": "2026-12-22",
+  "at": "2026-12-22T00:43:14.855904+09:00",
+  "issue": "삼전 4% 뛰고 현대차 15% 급등 코스피 5300 산타랠리",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
