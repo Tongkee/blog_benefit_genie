@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-21",
+    "timestamp": "2026-12-21T14:35:30.821681+09:00",
+    "run_slot": "14",
+    "keyword": "긴급복지지원 신청 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "긴급복지 생계지원 | 4인 가구 199만원 조건",
+    "tags": [
+      "긴급복지지원",
+      "생계지원금",
+      "중위소득100%",
+      "복지로신청",
+      "위기상황지원",
+      "2026정부지원",
+      "긴급복지생계"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224525095066",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "긴급복지 생계지원 제도를 통해 4인 가구 기준 최대 1,994,600원의 생계를 지원받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "1,994,600원",
+        "source": "보건복지부"
+      },
+      {
+        "value": "4,871,000원",
+        "source": null
+      },
+      {
+        "value": "2억 4,100만원",
+        "source": null
+      },
+      {
+        "value": "1억 5,200만원",
+        "source": null
+      },
+      {
+        "value": "1억 3,000만원",
+        "source": null
+      }
+    ],
+    "verify_event": "보건복지부 기준 중위소득 및 긴급복지 지원 금액 고시 발표",
+    "verify_date": "2026-01-31"
+  },
+  {
     "date": "2026-12-19",
     "timestamp": "2026-12-19T14:09:06.468344+09:00",
     "run_slot": "14",
