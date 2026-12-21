@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-22",
+    "timestamp": "2026-12-22T03:10:43.928069+09:00",
+    "run_slot": "17",
+    "keyword": "기부금 세액공제 종류",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "기부금 세액공제 종류 | 최대 148만원 환급 조건",
+    "tags": [
+      "기부금세액공제",
+      "연말정산절세",
+      "고향사랑기부제",
+      "정치자금기부",
+      "연말정산환급",
+      "국세청홈택스",
+      "절세노하우"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224525894820",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "기부금 세액공제는 기부 금액에 따라 최대 15%~30% 공제 혜택을 제공하며, 연소득 5천만 원인 직장인이 일반 지정기부금에 100만 원을 납부하면 일정 비율에 따라 세액공제 혜택을 받는다.",
+    "claim_numbers": [
+      {
+        "value": "15%~30%",
+        "source": "국세청 홈택스"
+      },
+      {
+        "value": "5천만 원",
+        "source": null
+      },
+      {
+        "value": "100만 원",
+        "source": null
+      },
+      {
+        "value": "10만 원",
+        "source": null
+      }
+    ],
+    "verify_event": "국세청 연말정산 간소화 서비스 오픈",
+    "verify_date": "2026-01-31"
+  },
+  {
     "date": "2026-12-21",
     "timestamp": "2026-12-21T20:52:43.945149+09:00",
     "run_slot": "13",
