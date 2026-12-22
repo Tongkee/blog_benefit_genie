@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-22",
+    "timestamp": "2026-12-22T15:49:22.063071+09:00",
+    "run_slot": "15",
+    "keyword": "전기요금 복지할인 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "전기요금 복지할인 | 최대 2만원 감면받는 조건과 신청법",
+    "tags": [
+      "전기요금복지할인",
+      "전기세할인",
+      "에너지바우처",
+      "취약계층지원",
+      "복지로",
+      "한전신청",
+      "2026정부지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224526627864",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "전기요금 복지할인 제도를 통해 장애인 및 취약계층은 매월 최대 2만원의 전기요금을 감면받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "최대 2만 원",
+        "source": null
+      },
+      {
+        "value": "1만 6천 원",
+        "source": null
+      },
+      {
+        "value": "32%",
+        "source": null
+      },
+      {
+        "value": "40%",
+        "source": null
+      },
+      {
+        "value": "48%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-21",
     "timestamp": "2026-12-21T14:35:30.821681+09:00",
     "run_slot": "14",
