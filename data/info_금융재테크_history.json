@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-22",
+    "timestamp": "2026-12-22T20:37:58.842199+09:00",
+    "run_slot": "13",
+    "keyword": "주택청약통장 납입 인정 금액",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "주택청약 월 25만원 납입 | 5년 최대 1,500만원 쌓는 법",
+    "tags": [
+      "주택청약",
+      "납입인정액",
+      "청약통장",
+      "공공분양",
+      "청약가점",
+      "재테크",
+      "2026금융"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224526980577",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "주택청약통장 납입 인정액이 월 최대 25만원으로 확대되어 5년간 최대 1,500만원을 쌓을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "25만원",
+        "source": "국토교통부"
+      },
+      {
+        "value": "1,500만원",
+        "source": null
+      },
+      {
+        "value": "10만원",
+        "source": null
+      },
+      {
+        "value": "600만원",
+        "source": null
+      },
+      {
+        "value": "15만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-20",
     "timestamp": "2026-12-20T23:35:17.521987+09:00",
     "run_slot": "17",
