@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T01:02:03.828492+09:00",
+    "run_slot": "17",
+    "keyword": "세금 체납 불이익 정리",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 세금 체납 불이익 | 최대 5억원 압류 막는 조건",
+    "tags": [
+      "세금체납",
+      "국세청",
+      "종합소득세",
+      "체납처분",
+      "홈택스",
+      "재산압류",
+      "절세가이드"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224527257337",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "종합소득세 과세표준 1,400만원 이하인 6% 구간 납부자가 세금을 미납하면 초기 3%의 납부지연가산세가 붙고 이후 일할 계산 이자가 가산되며, 소득세 1천만 원 체납 시 초기 가산세 3% 적용으로 30만원이 추가 발생한다.",
+    "claim_numbers": [
+      {
+        "value": "1,400만원",
+        "source": "국세청 홈택스 납부지연가산세 산정 기준, 2026년 기준"
+      },
+      {
+        "value": "6%",
+        "source": "국세청 홈택스 납부지연가산세 산정 기준, 2026년 기준"
+      },
+      {
+        "value": "3%",
+        "source": "국세청 홈택스 납부지연가산세 산정 기준, 2026년 기준"
+      },
+      {
+        "value": "5,000만원",
+        "source": null
+      },
+      {
+        "value": "8,800만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-22",
     "timestamp": "2026-12-22T03:10:43.928069+09:00",
     "run_slot": "17",
