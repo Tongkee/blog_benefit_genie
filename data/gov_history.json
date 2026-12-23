@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T15:07:08.030227+09:00",
+    "run_slot": "14",
+    "keyword": "암검진 무료 대상 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "암검진 무료 대상 | 올해 대상자 확인하고 본인부담금 0원 받기",
+    "tags": [
+      "국가암검진",
+      "무료암검진",
+      "암검진대상자조회",
+      "국민건강보험공단",
+      "건강검진대상자",
+      "2026년건강검진",
+      "암검진비용"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224527987753",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "올해 국가암검진 대상자는 본인부담금 0원 또는 10%만 내고 검사를 받을 수 있으며, 위암·유방암은 만 40세 이상, 대장암은 만 50세 이상, 자궁경부암은 만 20세 이상 여성이 대상이다.",
+    "claim_numbers": [
+      {
+        "value": "0원",
+        "source": "국민건강보험공단"
+      },
+      {
+        "value": "10%",
+        "source": null
+      },
+      {
+        "value": "30만 원",
+        "source": null
+      },
+      {
+        "value": "40세",
+        "source": null
+      },
+      {
+        "value": "50세",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-22",
     "timestamp": "2026-12-22T15:49:22.063071+09:00",
     "run_slot": "15",
