@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T20:30:21.766805+09:00",
+    "run_slot": "13",
+    "keyword": "전세사기 예방 체크리스트",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "전세사기 예방 체크리스트 | 3억 보증금 지키는 안전 계약 3가지 조건",
+    "tags": [
+      "전세사기예방",
+      "안심전세",
+      "전세계약체크리스트",
+      "주거안전",
+      "부동산계약",
+      "마이홈",
+      "주택도시기금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224528393458",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "시세 3억 원 빌라의 선순위 근저당 5천만 원 가정 및 보증보험 가입 시 연 0.1%대 기준 3억 원 기준 연 30만 원의 비용으로 보증금 전액을 안전하게 보호받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "3억 원",
+        "source": null
+      },
+      {
+        "value": "5천만 원",
+        "source": null
+      },
+      {
+        "value": "0.1%",
+        "source": "주택도시보증공사(HUG) 보증료율 기준"
+      },
+      {
+        "value": "30만 원",
+        "source": null
+      },
+      {
+        "value": "2억 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-22",
     "timestamp": "2026-12-22T04:58:44.933304+09:00",
     "run_slot": "19",
