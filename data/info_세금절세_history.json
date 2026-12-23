@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-24",
+    "timestamp": "2026-12-24T00:58:14.106851+09:00",
+    "run_slot": "17",
+    "keyword": "증여세 면제 한도 자녀",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 자녀 증여세 면제 한도 | 최대 5천만원 비과세 조건",
+    "tags": [
+      "증여세면제한도",
+      "자녀증여",
+      "절세가이드",
+      "국세청홈택스",
+      "2026세법",
+      "재산증여",
+      "합법적절세"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224528666449",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "10년 동안 성년 자녀에게 5천만원까지, 미성년자 자녀에게 2천만원까지 증여세가 면제된다.",
+    "claim_numbers": [
+      {
+        "value": "5천만원",
+        "source": "국세청 홈택스"
+      },
+      {
+        "value": "2천만원",
+        "source": "국세청 홈택스"
+      },
+      {
+        "value": "10년",
+        "source": null
+      },
+      {
+        "value": "9천만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-23",
     "timestamp": "2026-12-23T01:02:03.828492+09:00",
     "run_slot": "17",
