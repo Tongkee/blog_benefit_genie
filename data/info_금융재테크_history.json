@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-25",
+    "timestamp": "2026-12-25T02:23:26.249186+09:00",
+    "run_slot": "19",
+    "keyword": "신용점수 올리는 방법",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "신용점수 올리는 방법 | 5가지 핵심 전략으로 점수 높이는 법",
+    "tags": [
+      "신용점수",
+      "신용점수올리는방법",
+      "신용관리",
+      "금융재테크",
+      "사회초년생",
+      "신용등급",
+      "신용평가"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224529995202",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "신용점수 관리로 금리를 연 7%에서 연 6%로 낮추면 5천만 원 대출 시 1년 동안 50만 원의 이자 비용을 아낄 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "연 7%",
+        "source": "금융감독원, 2026년 기준 신용평가 및 관리 지침에 따른 주요 내용"
+      },
+      {
+        "value": "5천만 원",
+        "source": "금융감독원, 2026년 기준 신용평가 및 관리 지침에 따른 주요 내용"
+      },
+      {
+        "value": "연 6%",
+        "source": "금융감독원, 2026년 기준 신용평가 및 관리 지침에 따른 주요 내용"
+      },
+      {
+        "value": "50만 원",
+        "source": "금융감독원, 2026년 기준 신용평가 및 관리 지침에 따른 주요 내용"
+      },
+      {
+        "value": "30만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-22",
     "timestamp": "2026-12-22T20:37:58.842199+09:00",
     "run_slot": "13",
