@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-25",
+    "timestamp": "2026-12-25T00:53:11.944585+09:00",
+    "run_slot": "17",
+    "keyword": "지방소득세 신고 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "지방소득세 신고 방법 | 최대 세율 45% 구간별 환급 조건",
+    "tags": [
+      "지방소득세",
+      "종합소득세",
+      "세금신고",
+      "환급",
+      "국세청홈택스",
+      "절세",
+      "2026연말정산"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224529951132",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "지방소득세는 종합소득세 신고 후 2개월 이내에 지자체나 위택스를 통해 개별 신고해야 하며, 종합소득세 과세표준 구간별 세율은 1,400만원 이하 6%, 1,400만~5,000만원 15%, 5,000만~8,800만원 24%, 8,800만~1억5,000만원 35%, 1억5,000만~3억원 38%, 3억~5억원 40%, 5억~10억원 42%, 10억원 초과 45%로 각각 적용되고 지방소득세는 산출된 소득세액의 10% 수준으로 부과된다.",
+    "claim_numbers": [
+      {
+        "value": "2개월",
+        "source": null
+      },
+      {
+        "value": "1,400만원",
+        "source": null
+      },
+      {
+        "value": "6%",
+        "source": null
+      },
+      {
+        "value": "5,000만원",
+        "source": null
+      },
+      {
+        "value": "15%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-24",
     "timestamp": "2026-12-24T00:58:14.106851+09:00",
     "run_slot": "17",
