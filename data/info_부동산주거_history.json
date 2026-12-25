@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-25",
+    "timestamp": "2026-12-25T22:35:06.932530+09:00",
+    "run_slot": "15",
+    "keyword": "청년 매입임대주택 신청",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 청년 매입임대주택 | 시세 40% 이하 거주 조건 총정리",
+    "tags": [
+      "청년매입임대주택",
+      "청년주거지원",
+      "공공임대",
+      "마이홈",
+      "무주택청년",
+      "주거비절감",
+      "2026청년정책"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224530855280",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 청년 매입임대주택은 주변 시세의 40~50% 수준인 월 24만 원으로 최장 10년까지 거주할 수 있는 공공임대 제도이며, 일반 민간 주택(월 60만 원)과 비교해 연간 432만 원의 주거비를 절감할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "40~50%",
+        "source": "마이홈"
+      },
+      {
+        "value": "2026년",
+        "source": "마이홈"
+      },
+      {
+        "value": "최장 10년",
+        "source": "마이홈"
+      },
+      {
+        "value": "60만 원",
+        "source": null
+      },
+      {
+        "value": "40%",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-23",
     "timestamp": "2026-12-23T20:30:21.766805+09:00",
     "run_slot": "13",
