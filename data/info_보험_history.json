@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-25",
+    "timestamp": "2026-12-25T20:35:40.376894+09:00",
+    "run_slot": "13",
+    "keyword": "보험금 청구 거절 대처법",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "보험금 청구 거절 대처법 | 부지급률 40% 대응 조건 총정리",
+    "tags": [
+      "보험금청구거절",
+      "의료자문",
+      "손해사정사",
+      "보험분쟁",
+      "내보험찾아줌",
+      "금융감독원",
+      "보험약관"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224530746154",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "보험금 청구 거절 시 약관 검토와 재심사 요구를 통해 1,000만 원짜리 수술비나 진단금을 받아낼 수 있으며, 의료자문을 거친 청구 건 중 상당수가 부지급이나 과소 지급으로 이어진다.",
+    "claim_numbers": [
+      {
+        "value": "40%",
+        "source": "금융감독원 및 손해사정 업계 통계, 2026년 기준 보험금 청구 분쟁 대처 가이드"
+      },
+      {
+        "value": "30일 이상",
+        "source": null
+      },
+      {
+        "value": "1,000만 원",
+        "source": null
+      },
+      {
+        "value": "0원",
+        "source": null
+      },
+      {
+        "value": "최대 1,000만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-23",
     "timestamp": "2026-12-23T02:39:52.320303+09:00",
     "run_slot": "19",
