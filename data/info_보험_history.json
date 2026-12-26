@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-26",
+    "timestamp": "2026-12-26T20:08:42.718171+09:00",
+    "run_slot": "13",
+    "keyword": "해외여행자보험 가입 비교",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "해외여행자보험 가입 비교 | 13개사 최대 4배 차이",
+    "tags": [
+      "해외여행자보험",
+      "해외여행준비",
+      "보험비교",
+      "보험다모아",
+      "여행자보험추천",
+      "손해보험사",
+      "2026보험"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224531763392",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "국내 손해보험사 13곳의 해외여행자보험 상품을 동일한 조건으로 비교할 때 보험료는 최소 금액부터 최대 4배까지 차이가 난다.",
+    "claim_numbers": [
+      {
+        "value": "13개사",
+        "source": "생·손보협회 보험다모아, 2026년 기준"
+      },
+      {
+        "value": "4배",
+        "source": "생·손보협회 보험다모아, 2026년 기준"
+      },
+      {
+        "value": "31일",
+        "source": null
+      },
+      {
+        "value": "1만 원대 초반",
+        "source": null
+      },
+      {
+        "value": "4만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-25",
     "timestamp": "2026-12-25T20:35:40.376894+09:00",
     "run_slot": "13",
