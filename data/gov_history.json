@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-26",
+    "timestamp": "2026-12-26T14:57:23.846104+09:00",
+    "run_slot": "14",
+    "keyword": "청년희망저축계좌 가입 조건",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "청년희망저축계좌 종료, 2026년 대안은?",
+    "tags": [
+      "청년희망저축계좌",
+      "정부지원금",
+      "청년혜택",
+      "청년정책",
+      "복지로",
+      "청년자산형성",
+      "2026정부지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224531474044",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "청년희망저축계좌는 현재 신규 가입이 원천적으로 불가능하며 최대 720만 원 이상의 혜택을 제공하는 제도 등이 운영된다.",
+    "claim_numbers": [
+      {
+        "value": "720만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-24",
     "timestamp": "2026-12-24T15:04:33.828486+09:00",
     "run_slot": "14",
