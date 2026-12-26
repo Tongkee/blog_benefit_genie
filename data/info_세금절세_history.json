@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-27",
+    "timestamp": "2026-12-27T01:18:41.832649+09:00",
+    "run_slot": "19",
+    "keyword": "주택임대소득 신고 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 주택임대소득 신고 방법 | 최대 1,400만원 과세표준 구간 조건",
+    "tags": [
+      "주택임대소득",
+      "종합소득세",
+      "세금절세",
+      "임대사업자",
+      "국세청홈택스",
+      "임대소득신고",
+      "2026년세금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224532022894",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "종합소득세 과세표준 1,400만원 이하 구간은 6% 세율이 적용되며 수입금액 합계가 2,000만원을 넘는다면 분리과세와 종합과세를 비교해야 하고 과세표준이 5,000만원일 때는 15%의 세율 구간이 적용된다.",
+    "claim_numbers": [
+      {
+        "value": "1,400만원",
+        "source": null
+      },
+      {
+        "value": "6%",
+        "source": null
+      },
+      {
+        "value": "2,000만원",
+        "source": null
+      },
+      {
+        "value": "5,000만원",
+        "source": null
+      },
+      {
+        "value": "15%",
+        "source": null
+      }
+    ],
+    "verify_event": "종합소득세 확정신고",
+    "verify_date": "2026-05-31"
+  },
+  {
     "date": "2026-12-26",
     "timestamp": "2026-12-26T00:55:12.433287+09:00",
     "run_slot": "17",
