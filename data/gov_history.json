@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-27",
+    "timestamp": "2026-12-27T14:50:58.101339+09:00",
+    "run_slot": "14",
+    "keyword": "부모급여 신청 대상 금액",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "부모급여 최대 100만원 | 만 0~1세 아동 조건과 신청법",
+    "tags": [
+      "부모급여",
+      "부모급여신청",
+      "부모급여금액",
+      "부모급여조건",
+      "복지로",
+      "2026정부지원",
+      "육아수당"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224532533765",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 기준 만 0세 아동은 최대 월 100만 원, 만 1세 아동은 최대 월 50만 원의 부모급여를 소득 수준과 관계없이 지원받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "100만 원",
+        "source": null
+      },
+      {
+        "value": "50만 원",
+        "source": null
+      },
+      {
+        "value": "60일",
+        "source": null
+      },
+      {
+        "value": "10만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-26",
     "timestamp": "2026-12-26T14:57:23.846104+09:00",
     "run_slot": "14",
