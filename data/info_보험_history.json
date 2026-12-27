@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-27",
+    "timestamp": "2026-12-27T22:06:27.525137+09:00",
+    "run_slot": "15",
+    "keyword": "자동차보험 갱신 보험료 인상 대처",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "자동차보험 갱신 | 보험료 인상 대처와 15% 아끼는 비교 팁",
+    "tags": [
+      "자동차보험갱신",
+      "자동차보험료인상",
+      "보험다모아",
+      "자동차보험다이렉트",
+      "보험사기대처",
+      "보험료절약",
+      "자동차보험비교"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224532979817",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "인터넷 다이렉트 채널을 통해 동일한 담보로 가입할 경우 약 15% 수준인 15만 원을 절감해 85만 원으로 가입할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "15%",
+        "source": "보험다모아·손해보험협회 공시"
+      },
+      {
+        "value": "15만 원",
+        "source": "보험다모아·손해보험협회 공시"
+      },
+      {
+        "value": "85만 원",
+        "source": "보험다모아·손해보험협회 공시"
+      },
+      {
+        "value": "100만 원",
+        "source": "보험다모아·손해보험협회 공시"
+      },
+      {
+        "value": "72만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-26",
     "timestamp": "2026-12-26T20:08:42.718171+09:00",
     "run_slot": "13",
