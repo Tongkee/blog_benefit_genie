@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-28",
+    "timestamp": "2026-12-28T02:08:54.682394+09:00",
+    "run_slot": "19",
+    "keyword": "아파트 관리비 절약 방법",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 아파트 관리비 절약 | 에너지캐시백 최대 100원 혜택",
+    "tags": [
+      "아파트관리비",
+      "관리비절약",
+      "에너지캐시백",
+      "전기요금할인",
+      "주거비절감",
+      "관리비줄이기",
+      "공동주택관리"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224533187037",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "한국전력공사의 2026년 기준 주택용 에너지캐시백 제도는 직전 2개년 동월 평균 대비 최소 3% 이상 전기를 줄이고 절감률 20%~30%를 달성하면 1kWh당 최대 100원의 단가 혜택을 적용받아 다음 달 전기요금 고지서에서 차감된다.",
+    "claim_numbers": [
+      {
+        "value": "2026년",
+        "source": "한국전력공사"
+      },
+      {
+        "value": "3%",
+        "source": null
+      },
+      {
+        "value": "20%",
+        "source": null
+      },
+      {
+        "value": "30%",
+        "source": null
+      },
+      {
+        "value": "100원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-26",
     "timestamp": "2026-12-26T21:54:13.903427+09:00",
     "run_slot": "15",
