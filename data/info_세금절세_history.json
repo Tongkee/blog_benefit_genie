@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-28",
+    "timestamp": "2026-12-28T00:39:44.938915+09:00",
+    "run_slot": "17",
+    "keyword": "부양가족 인적공제 요건",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "부양가족 인적공제 | 최대 72만원 돌려받는 조건",
+    "tags": [
+      "연말정산",
+      "부양가족인적공제",
+      "종합소득세",
+      "절세팁",
+      "소득세법",
+      "홈택스",
+      "환급금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224533132700",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "부양가족 인적공제 제도는 부양가족 1명당 연 150만원의 소득공제 혜택을 제공하며, 연소득 7천만원인 직장인이 부양가족 2명을 동시에 올리면 종합소득세율 24% 기준에 따라 72만원 상당의 세금을 아낄 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "72만원",
+        "source": "국세청 연말정산·공제 안내, 2026년 기준"
+      },
+      {
+        "value": "150만원",
+        "source": "국세청 홈택스, 2026년 기준"
+      },
+      {
+        "value": "3천만원",
+        "source": null
+      },
+      {
+        "value": "5천만원",
+        "source": null
+      },
+      {
+        "value": "7천만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-27",
     "timestamp": "2026-12-27T01:18:41.832649+09:00",
     "run_slot": "19",
