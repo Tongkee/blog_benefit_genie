@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-27",
+    "timestamp": "2026-12-27T20:10:48.881956+09:00",
+    "run_slot": "13",
+    "keyword": "달러 예금 환율 우대 방법",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "달러 예금 환율 우대 100% | 수수료 아끼는 방법 총정리",
+    "tags": [
+      "달러예금",
+      "환율우대",
+      "외화통장",
+      "환전수수료",
+      "토스뱅크",
+      "재테크",
+      "금융정보"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224532853715",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "월 50만 원씩 환율 우대 100% 조건으로 1년간 달러를 매수할 때 연간 600만 원 상당을 적립하며, 수수료율 1% 가정 시 약 6만 원의 절감 효과가 발생하고 현찰 인출 시 1.5% 수준의 현찰수수료가 발생할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "100만 원",
+        "source": null
+      },
+      {
+        "value": "100%",
+        "source": null
+      },
+      {
+        "value": "2026년",
+        "source": "금융감독원 금융상품한눈에"
+      },
+      {
+        "value": "50만 원",
+        "source": null
+      },
+      {
+        "value": "1년",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-26",
     "timestamp": "2026-12-26T02:19:16.290398+09:00",
     "run_slot": "19",
