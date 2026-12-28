@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-28",
+    "timestamp": "2026-12-28T15:15:43.206201+09:00",
+    "run_slot": "15",
+    "keyword": "첫만남이용권 사용 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "첫만남이용권 | 첫째 200만원·둘째 300만원 조건",
+    "tags": [
+      "첫만남이용권",
+      "출산지원금",
+      "정부지원금",
+      "2026출산혜택",
+      "복지로",
+      "임신출산진료비",
+      "정부지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224533921251",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 출생 아동을 대상으로 하는 첫만남이용권은 국민행복카드로 첫째 200만원, 둘째 이상 300만원이 지급되며 사용 기한은 출생일로부터 2년 이내이다.",
+    "claim_numbers": [
+      {
+        "value": "200만원",
+        "source": "복지로·보건복지부"
+      },
+      {
+        "value": "300만원",
+        "source": "복지로·보건복지부"
+      },
+      {
+        "value": "500만원",
+        "source": null
+      },
+      {
+        "value": "2년",
+        "source": "복지로·보건복지부"
+      },
+      {
+        "value": "60일",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-27",
     "timestamp": "2026-12-27T14:50:58.101339+09:00",
     "run_slot": "14",
