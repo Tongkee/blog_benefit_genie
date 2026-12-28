@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-28",
+    "timestamp": "2026-12-28T22:14:29.098552+09:00",
+    "run_slot": "13",
+    "keyword": "신용카드 연회비 아끼는 법",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "신용카드 연회비 3만원 이하로 아끼는 법 | 환급 조건 총정리",
+    "tags": [
+      "신용카드",
+      "연회비",
+      "신용카드환급",
+      "짠테크",
+      "재테크",
+      "금융정보",
+      "카드해지"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224534462093",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "연간 3만 원 상당의 신용카드를 보유하고 있을 때, 불필요한 카드를 정리하면 일할 계산으로 남은 기간 연회비를 돌려받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "3만원",
+        "source": null
+      },
+      {
+        "value": "1년",
+        "source": null
+      },
+      {
+        "value": "10,000원",
+        "source": null
+      },
+      {
+        "value": "30,000원",
+        "source": null
+      },
+      {
+        "value": "100,000원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-27",
     "timestamp": "2026-12-27T20:10:48.881956+09:00",
     "run_slot": "13",
