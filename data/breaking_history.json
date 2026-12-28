@@ -902,5 +902,13 @@
   "track": "finance",
   "urgency": 4,
   "dispatched": true
+ },
+ "트럼프-반도체-코스피약세": {
+  "date": "2026-12-28",
+  "at": "2026-12-28T15:53:40.580173+09:00",
+  "issue": "트럼프 반도체 수출통제법 서명 거부 및 코스피 약세",
+  "track": "finance",
+  "urgency": 4,
+  "dispatched": true
  }
 }
