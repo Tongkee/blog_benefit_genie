@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-29",
+    "timestamp": "2026-12-29T04:16:11.418542+09:00",
+    "run_slot": "17",
+    "keyword": "연금보험 연금저축 차이",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "연금보험 연금저축 차이 | 최대 148.5만원 환급 받는 요령",
+    "tags": [
+      "연금보험",
+      "연금저축",
+      "세액공제",
+      "연금저축보험",
+      "노후준비",
+      "연말정산",
+      "금융상품한눈에"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224534730767",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "총급여 5,500만원 이하 근로자가 연금저축에 600만원을 납입하면 16.5%의 공제율로 99만원이 환급되며, IRP를 합산해 900만원을 채우면 최대 148.5만원까지 환급받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "5,500만원",
+        "source": null
+      },
+      {
+        "value": "600만원",
+        "source": null
+      },
+      {
+        "value": "16.5%",
+        "source": null
+      },
+      {
+        "value": "99만원",
+        "source": null
+      },
+      {
+        "value": "148.5만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-27",
     "timestamp": "2026-12-27T22:06:27.525137+09:00",
     "run_slot": "15",
