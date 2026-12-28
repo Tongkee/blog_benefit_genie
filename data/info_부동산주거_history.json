@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-29",
+    "timestamp": "2026-12-29T05:58:40.005549+09:00",
+    "run_slot": "19",
+    "keyword": "재산세 부과 기준 납부",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "재산세 부과 기준 납부 | 7월·9월 납부시기와 감면 조건 총정리",
+    "tags": [
+      "재산세부과기준",
+      "재산세납부",
+      "주택재산세",
+      "재산세분할납부",
+      "부동산세금",
+      "재산세과세기준일",
+      "주거정보"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224534766995",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "재산세는 매년 6월 1일 기준 주택 소유자에게 부과되며 7월과 9월에 납부 시기가 나뉘고, 공시가격 3억 주택은 공정시장가액비율 60% 적용 시 과세표준이 1억 8천만원, 5억 주택은 3억원이며 세액이 20만원을 초과할 때 7월과 9월에 나누어 고지된다.",
+    "claim_numbers": [
+      {
+        "value": "6월 1일",
+        "source": null
+      },
+      {
+        "value": "7월과 9월",
+        "source": null
+      },
+      {
+        "value": "3억원",
+        "source": null
+      },
+      {
+        "value": "60%",
+        "source": null
+      },
+      {
+        "value": "1억 8천만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-28",
     "timestamp": "2026-12-28T02:08:54.682394+09:00",
     "run_slot": "19",
