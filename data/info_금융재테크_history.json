@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-29",
+    "timestamp": "2026-12-29T21:30:17.723473+09:00",
+    "run_slot": "13",
+    "keyword": "마이너스 통장 금리 조건",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "마이너스통장 금리 5%대 시대 | 한도 깎이기 전 확인 조건 총정리",
+    "tags": [
+      "마이너스통장",
+      "대출금리",
+      "시중은행",
+      "신용대출",
+      "대출한도",
+      "금융정보",
+      "재테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224535822574",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "현재 시중은행의 마이너스통장 금리는 연 5%대 수준으로 형성되어 있으며, 3,000만 원을 연 5% 금리로 1년 동안 상시 사용 시 연간 발생하는 총이자는 약 150만 원 수준이다.",
+    "claim_numbers": [
+      {
+        "value": "5%",
+        "source": "금융감독원 금융상품한눈에, 2026년 기준"
+      },
+      {
+        "value": "5,000만 원",
+        "source": null
+      },
+      {
+        "value": "3,000만 원",
+        "source": null
+      },
+      {
+        "value": "150만 원",
+        "source": "금융감독원 금융상품한눈에, 2026년 기준 계산 시뮬레이션"
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-28",
     "timestamp": "2026-12-28T22:14:29.098552+09:00",
     "run_slot": "13",
