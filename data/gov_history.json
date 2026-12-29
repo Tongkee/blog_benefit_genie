@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-29",
+    "timestamp": "2026-12-29T16:10:30.734613+09:00",
+    "run_slot": "16",
+    "keyword": "출산휴가 급여 신청 방법",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "출산휴가 급여 신청 | 최대 3개월 지원 조건과 방법",
+    "tags": [
+      "출산휴가",
+      "출산휴가급여",
+      "고용노동부지원",
+      "출산휴가신청",
+      "정부지원금",
+      "근로기준법",
+      "고용24"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224535471898",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "출산휴가 기간 동안 최대 3개월간 통상임금에 해당하는 급여를 지원받을 수 있으며 단태아 출산 시 90일, 다태아 출산 시 120일이 부여된다.",
+    "claim_numbers": [
+      {
+        "value": "최대 3개월",
+        "source": null
+      },
+      {
+        "value": "90일",
+        "source": null
+      },
+      {
+        "value": "120일",
+        "source": null
+      },
+      {
+        "value": "300만 원",
+        "source": null
+      },
+      {
+        "value": "12개월",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-28",
     "timestamp": "2026-12-28T15:15:43.206201+09:00",
     "run_slot": "15",
