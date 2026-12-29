@@ -1,5 +1,46 @@
 [
   {
+    "date": "2026-12-30",
+    "timestamp": "2026-12-30T03:04:47.231281+09:00",
+    "run_slot": "19",
+    "keyword": "실비보험 비급여 보장 범위",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "실비보험 비급여 보장 | 2026년 5세대 전환 조건 총정리",
+    "tags": [
+      "실비보험",
+      "실손보험",
+      "5세대실손",
+      "비급여보장",
+      "도수치료",
+      "보험다모아",
+      "보험료절약"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224536085083",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "2026년 5세대 실손 출시와 함께 비급여 보장 범위는 축소되고 자기부담률은 최대 50%까지 높아졌으며, 4세대 실손의 신규 전환은 2026년 5월 5세대 출시와 함께 종료되었다.",
+    "claim_numbers": [
+      {
+        "value": "50%",
+        "source": "금융위원회 및 보험업계 발표"
+      },
+      {
+        "value": "2026년 5월",
+        "source": "금융위원회 및 보험업계 발표"
+      },
+      {
+        "value": "100만 원",
+        "source": null
+      }
+    ],
+    "verify_event": "5세대 실손보험 출시 및 관련 약관 개정 발표",
+    "verify_date": "2026-05-31"
+  },
+  {
     "date": "2026-12-29",
     "timestamp": "2026-12-29T04:16:11.418542+09:00",
     "run_slot": "17",
