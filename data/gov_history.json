@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-30",
+    "timestamp": "2026-12-30T15:09:29.701376+09:00",
+    "run_slot": "15",
+    "keyword": "치매안심센터 서비스",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "치매안심센터 서비스 | 전국민 무료 혜택과 신청 조건",
+    "tags": [
+      "치매안심센터",
+      "치매검사비지원",
+      "조기검진",
+      "노인복지혜택",
+      "정부지원금",
+      "치매치료관리비",
+      "복지로"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224536747235",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "만 60세 이상 국민은 치매안심센터에서 연 1회 무료 선별검사를 받을 수 있으며, 만 60세 이상이면서 중위소득 120퍼센트 이하인 경우 약제비와 진료비를 합쳐 월 최대 3만원, 연간 최대 36만원의 치료비를 지원받는다.",
+    "claim_numbers": [
+      {
+        "value": "만 60세",
+        "source": "복지로·중앙치매센터"
+      },
+      {
+        "value": "중위소득 120퍼센트",
+        "source": "복지로·중앙치매센터"
+      },
+      {
+        "value": "월 최대 3만원",
+        "source": null
+      },
+      {
+        "value": "연간 최대 36만원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-29",
     "timestamp": "2026-12-29T16:10:30.734613+09:00",
     "run_slot": "16",
