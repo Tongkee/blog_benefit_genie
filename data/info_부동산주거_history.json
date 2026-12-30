@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-30",
+    "timestamp": "2026-12-30T20:54:33.734902+09:00",
+    "run_slot": "13",
+    "keyword": "전세 월세 전환율 계산",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "전세 월세 전환율 계산 | 법정 상한 연 5% 적용 조건 총정리",
+    "tags": [
+      "전세월세전환율",
+      "전월세전환율계산",
+      "반전세",
+      "주택임대차보호법",
+      "주택도시기금",
+      "마이홈",
+      "부동산정보"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224537155890",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "전세 보증금 중 1억원을 월세로 전환할 때 법정 상한선인 연 5%를 적용하면 매달 약 41만 원(또는 약 41만 6천원)의 월세가 발생한다.",
+    "claim_numbers": [
+      {
+        "value": "1억원",
+        "source": null
+      },
+      {
+        "value": "5%",
+        "source": null
+      },
+      {
+        "value": "41만 원",
+        "source": null
+      },
+      {
+        "value": "41만 6천원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-29",
     "timestamp": "2026-12-29T05:58:40.005549+09:00",
     "run_slot": "19",
