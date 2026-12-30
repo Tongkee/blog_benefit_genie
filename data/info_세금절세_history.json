@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31T01:08:59.850426+09:00",
+    "run_slot": "17",
+    "keyword": "경정청구 기한과 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 경정청구 기한 | 5년 안에 최대 50만원 돌려받는 조건",
+    "tags": [
+      "경정청구",
+      "연말정산환급",
+      "종합소득세",
+      "세금환급",
+      "국세청홈택스",
+      "세테크",
+      "절세방법"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224537413942",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "법정신고기한이 지난 후 5년 이내에 경정청구를 진행하면 연소득 5000만원인 직장인이 누락된 월세 및 의료비 공제로 최대 50만원 가까운 환급금을 받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "5년",
+        "source": "국세청 홈택스"
+      },
+      {
+        "value": "50만원",
+        "source": null
+      },
+      {
+        "value": "1,400만원",
+        "source": null
+      },
+      {
+        "value": "5,000만",
+        "source": null
+      },
+      {
+        "value": "8,800만",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-30",
     "timestamp": "2026-12-30T01:47:48.592676+09:00",
     "run_slot": "17",
