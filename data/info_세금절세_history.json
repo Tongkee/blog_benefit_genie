@@ -1,5 +1,50 @@
 [
   {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T01:39:40.229164+09:00",
+    "run_slot": "17",
+    "keyword": "기부금 세액공제 방법",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 기부금 세액공제 | 최대 30% 환급 받는 조건",
+    "tags": [
+      "기부금세액공제",
+      "연말정산절세",
+      "고향사랑기부제",
+      "세금환급",
+      "국세청홈택스",
+      "직장인절세",
+      "세테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224538838092",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "기부금 세액공제는 일반적으로 1천만 원 이하는 15%, 1천만 원을 초과하는 금액에 대해서는 30%의 공제율을 적용받으며 고향사랑기부금의 경우 10만 원까지 전액 세액공제를 받는다.",
+    "claim_numbers": [
+      {
+        "value": "1천만 원",
+        "source": null
+      },
+      {
+        "value": "15%",
+        "source": null
+      },
+      {
+        "value": "30%",
+        "source": null
+      },
+      {
+        "value": "10만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-31",
     "timestamp": "2026-12-31T01:08:59.850426+09:00",
     "run_slot": "17",
