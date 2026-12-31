@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31T23:24:32.901354+09:00",
+    "run_slot": "15",
+    "keyword": "무순위 청약 신청 조건",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "2026 무순위 청약 | 무주택 세대구성원 300만원 자격 조건 총정리",
+    "tags": [
+      "무순위청약",
+      "줍줍조건",
+      "청약자격",
+      "무주택기간",
+      "청약통장",
+      "부동산정보",
+      "2026청약"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224538712658",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "무순위 청약은 통장을 쓰지 않는 특성상 서울 청약 예치금 기준인 300만원이나 600만원이 적용되지 않으며 입주자모집공고일 기준 무주택 세대구성원이라면 신청할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "300만원",
+        "source": null
+      },
+      {
+        "value": "600만원",
+        "source": null
+      },
+      {
+        "value": "10억원",
+        "source": null
+      },
+      {
+        "value": "10%",
+        "source": null
+      },
+      {
+        "value": "1억원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-30",
     "timestamp": "2026-12-30T20:54:33.734902+09:00",
     "run_slot": "13",
