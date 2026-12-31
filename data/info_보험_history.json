@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31T21:12:25.207733+09:00",
+    "run_slot": "13",
+    "keyword": "30대 보험 포트폴리오 월 보험료",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "30대 보험 포트폴리오 | 월 30만원대 합리적 구성 총정리",
+    "tags": [
+      "30대보험",
+      "보험포트폴리오",
+      "월보험료",
+      "보험비교",
+      "실손보험",
+      "내보험찾아줌",
+      "보험다모아"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224538565998",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "30대 보험 포트폴리오 적정 월 보험료는 소득의 5~8퍼센트 수준인 20만 원에서 30만 원 사이이며, 기존 40만 원의 보험을 리모델링하여 월 15만 원을 절약할 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "5~8퍼센트",
+        "source": null
+      },
+      {
+        "value": "20만 원",
+        "source": null
+      },
+      {
+        "value": "30만 원",
+        "source": null
+      },
+      {
+        "value": "40만 원",
+        "source": null
+      },
+      {
+        "value": "15만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-30",
     "timestamp": "2026-12-30T03:04:47.231281+09:00",
     "run_slot": "19",
