@@ -1,5 +1,42 @@
 [
   {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T15:48:51.466343+09:00",
+    "run_slot": "15",
+    "keyword": "임신 출산 바우처 국민행복카드",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "국민행복카드 바우처 | 태아당 최대 100만원 지원받는 조건",
+    "tags": [
+      "국민행복카드",
+      "임신출산바우처",
+      "첫만남이용권",
+      "임산부지원",
+      "정부지원금",
+      "보건복지부",
+      "복지로"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224539416612",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "국민행복카드를 통해 태아당 100만원의 진료비 바우처가 지원되며, 사용 기한은 분만예정일 이후 2년 이내이다.",
+    "claim_numbers": [
+      {
+        "value": "100만원",
+        "source": "복지로·보건복지부"
+      },
+      {
+        "value": "2년",
+        "source": "복지로·보건복지부"
+      }
+    ],
+    "verify_event": "보건복지부 국민행복카드 임신출산 진료비 지원금 고시 개정 발표",
+    "verify_date": null
+  },
+  {
     "date": "2026-12-30",
     "timestamp": "2026-12-30T15:09:29.701376+09:00",
     "run_slot": "15",
