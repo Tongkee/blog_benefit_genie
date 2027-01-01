@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T01:54:05.154459+09:00",
+    "run_slot": "17",
+    "keyword": "종합소득세 신고 대상 기준",
+    "info_category": "세금절세",
+    "blog_category": "세금·절세",
+    "title": "2026 종합소득세 신고 대상 | 최대 환급 받는 기준",
+    "tags": [
+      "종합소득세",
+      "세금신고",
+      "절세",
+      "연말정산",
+      "환급금",
+      "국세청홈택스",
+      "소득세율"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224539974140",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "종합소득세율은 1,400만 원 이하 6% 구간부터 1,400만 원 초과 5,000만 원 이하 15%, 5,000만 원 초과 8,800만 원 이하 24%가 적용되며, 경조사비는 건당 20만 원 한도 내에서 경비로 인정받을 수 있다.",
+    "claim_numbers": [
+      {
+        "value": "1,400만 원",
+        "source": "국세청"
+      },
+      {
+        "value": "6%",
+        "source": "국세청"
+      },
+      {
+        "value": "5,000만 원",
+        "source": "국세청"
+      },
+      {
+        "value": "15%",
+        "source": "국세청"
+      },
+      {
+        "value": "8,800만 원",
+        "source": "국세청"
+      }
+    ],
+    "verify_event": "국세청 종합소득세 신고",
+    "verify_date": "2026-05-31"
+  },
+  {
     "date": "2027-01-01",
     "timestamp": "2027-01-01T01:39:40.229164+09:00",
     "run_slot": "17",
