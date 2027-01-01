@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T03:12:29.462571+09:00",
+    "run_slot": "19",
+    "keyword": "중도상환수수료 면제 조건",
+    "info_category": "금융재테크",
+    "blog_category": "금융·재테크",
+    "title": "중도상환수수료 면제 조건 | 2026년 대출 상환 비용 아끼는 법",
+    "tags": [
+      "중도상환수수료",
+      "대출상환",
+      "금리",
+      "신용대출",
+      "주택담보대출",
+      "가계대출",
+      "금융재테크"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224540007475",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "대출 원금을 중도에 갚을 때 발생하는 수수료율은 약 0.5%에서 1.4% 내외이며, 1억 원의 주택담보대출을 받고 1년 안에 원금을 상환할 때 수수료율이 1%라면 약 100만 원의 부대 비용이 발생한다.",
+    "claim_numbers": [
+      {
+        "value": "0.5%",
+        "source": null
+      },
+      {
+        "value": "1.4%",
+        "source": null
+      },
+      {
+        "value": "1억 원",
+        "source": null
+      },
+      {
+        "value": "1%",
+        "source": null
+      },
+      {
+        "value": "100만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2027-01-01",
     "timestamp": "2027-01-01T03:04:42.451052+09:00",
     "run_slot": "19",
