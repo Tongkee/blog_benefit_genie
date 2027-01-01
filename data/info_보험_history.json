@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T21:39:27.418102+09:00",
+    "run_slot": "13",
+    "keyword": "간병보험 치매보험 차이",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "치매보험 vs 간병보험 차이 | 연간 2,700만원 병원비 대비할 조건",
+    "tags": [
+      "치매보험",
+      "간병보험",
+      "간병보험치매보험차이",
+      "보험비교",
+      "보험가입요령",
+      "노후보험",
+      "치매진단비"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224539747421",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "치매 환자 한 명에게 들어가는 연간 비용은 2,700만 원이며, 치매진단 중심 설계 시 월 5만 원씩 20년 납입으로 총 1,200만 원을 납입하고 간병연금 포함 설계 시 월 7만 원씩 20년 납입으로 총 1,680만 원을 납입한다.",
+    "claim_numbers": [
+      {
+        "value": "2,700만 원",
+        "source": null
+      },
+      {
+        "value": "5만 원",
+        "source": null
+      },
+      {
+        "value": "20년",
+        "source": null
+      },
+      {
+        "value": "1,200만 원",
+        "source": null
+      },
+      {
+        "value": "7만 원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2026-12-31",
     "timestamp": "2026-12-31T21:12:25.207733+09:00",
     "run_slot": "13",
