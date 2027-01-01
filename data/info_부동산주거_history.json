@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T23:56:01.791595+09:00",
+    "run_slot": "15",
+    "keyword": "오피스텔 주택수 포함 여부",
+    "info_category": "부동산주거",
+    "blog_category": "부동산·주거",
+    "title": "소형 신축주택 오피스텔 주택수 포함 여부 | 취득세 특례 조건 총정리",
+    "tags": [
+      "오피스텔주택수",
+      "소형신축주택",
+      "취득세특례",
+      "부동산정보",
+      "오피스텔세금",
+      "국토교통부",
+      "주거지원"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224539886881",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "전용면적 60㎡ 이하의 소형 신축주택이나 오피스텔은 수도권 기준 취득가액 6억원 이하일 때 주택 수에서 제외될 수 있으며, 6억원 기준 일반 과세 시 취득세는 약 2700만원이다.",
+    "claim_numbers": [
+      {
+        "value": "60㎡",
+        "source": null
+      },
+      {
+        "value": "6억원",
+        "source": null
+      },
+      {
+        "value": "4.6%",
+        "source": null
+      },
+      {
+        "value": "2700만원",
+        "source": null
+      },
+      {
+        "value": "12억 원",
+        "source": null
+      }
+    ],
+    "verify_event": "2026년 기준 소형 신축주택 취득세 특례 적용 기간 및 대상 요건 고시 발표",
+    "verify_date": "2026-12-31"
+  },
+  {
     "date": "2026-12-31",
     "timestamp": "2026-12-31T23:24:32.901354+09:00",
     "run_slot": "15",
