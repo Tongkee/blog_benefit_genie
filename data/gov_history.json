@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T15:05:46.674744+09:00",
+    "run_slot": "14",
+    "keyword": "한부모가족 지원금 신청",
+    "gov_category": "정부지원&혜택",
+    "blog_category": "정부지원·혜택",
+    "title": "한부모가족 지원금 | 아동양육비 최대 21만원 조건",
+    "tags": [
+      "한부모가족지원금",
+      "한부모가정지원",
+      "아동양육비",
+      "복지로신청",
+      "한부모지원조건",
+      "2026정부지원",
+      "정부지원금"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224540486118",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "한부모가족 지원금은 기준 중위소득 60% 이하의 소득 조건을 충족하는 가구를 대상으로 자녀 1인당 매월 최대 21만원의 아동양육비를 지원한다.",
+    "claim_numbers": [
+      {
+        "value": "60%",
+        "source": "복지로 공식 기관, 2026년 기준 한부모가족 지원 사업 안내"
+      },
+      {
+        "value": "21만원",
+        "source": "복지로 공식 기관, 2026년 기준 한부모가족 지원 사업 안내"
+      },
+      {
+        "value": "18세",
+        "source": null
+      },
+      {
+        "value": "22세",
+        "source": null
+      },
+      {
+        "value": "2인",
+        "source": null
+      }
+    ],
+    "verify_event": "기준 중위소득 고시 발표",
+    "verify_date": "2026-08-31"
+  },
+  {
     "date": "2027-01-01",
     "timestamp": "2027-01-01T15:48:51.466343+09:00",
     "run_slot": "15",
