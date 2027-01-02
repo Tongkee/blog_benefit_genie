@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T20:26:24.052312+09:00",
+    "run_slot": "13",
+    "keyword": "유병자 보험 가입 조건",
+    "info_category": "보험",
+    "blog_category": "보험",
+    "title": "유병자 보험 가입 조건 | 최대 4만원 차이 비교 총정리",
+    "tags": [
+      "유병자보험",
+      "간편심사보험",
+      "보험료비교",
+      "보험다모아",
+      "의료실비",
+      "유병력자",
+      "건강보험"
+    ],
+    "status": "posted",
+    "post_url": "https://blog.naver.com/benefit_genie/224540786368",
+    "images_count": 3,
+    "images_inserted": 3,
+    "has_table": true,
+    "has_faq": true,
+    "claim": "국내 암 유병자 수가 약 273만 명을 넘어서는 가운데, 동일한 3대 진단비를 설계할 때 회사별로 월 보험료가 4만 원 이상 차이가 나는 사례가 확인된다.",
+    "claim_numbers": [
+      {
+        "value": "273만 명",
+        "source": null
+      },
+      {
+        "value": "4만 원",
+        "source": null
+      },
+      {
+        "value": "52,000원",
+        "source": null
+      },
+      {
+        "value": "94,000원",
+        "source": null
+      },
+      {
+        "value": "42,000원",
+        "source": null
+      }
+    ],
+    "verify_event": null,
+    "verify_date": null
+  },
+  {
     "date": "2027-01-01",
     "timestamp": "2027-01-01T21:39:27.418102+09:00",
     "run_slot": "13",
